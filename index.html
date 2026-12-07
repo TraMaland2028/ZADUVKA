@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Задувка: прототип учёта КОДов</title>
+<style>
+:root{--bg:#f4f6f8;--cd:#fff;--tx:#161b22;--mu:#5d6876;--ac:#0b63c5;--on:#fff;--bd:#d9dee5;--wr:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1318;--cd:#1a2029;--tx:#e7ebf0;--mu:#9aa5b3;--ac:#5aa2f0;--on:#0b1220;--bd:#2c3542;--wr:#f0a04b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1318;--cd:#1a2029;--tx:#e7ebf0;--mu:#9aa5b3;--ac:#5aa2f0;--on:#0b1220;--bd:#2c3542;--wr:#f0a04b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 8px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
+input[type=text],input[type=number]{width:100%;padding:10px;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.r{display:flex;gap:8px;align-items:flex-end}.r>*{flex:1;min-width:0}
+button{font:inherit;font-weight:600;padding:12px;border:0;border-radius:10px;background:var(--ac);color:var(--on);width:100%;cursor:pointer}
+button.s{background:var(--bd);color:var(--tx)}button.b{padding:16px;font-size:18px}button:disabled{opacity:.5}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center}.k b{display:block;font-size:22px}.k span{font-size:12px;color:var(--mu)}
+.i{border-top:1px solid var(--bd);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.i:first-child{border-top:0}.i>div:last-child{flex:1;min-width:0}
+.qi{image-rendering:pixelated;background:#fff;border-radius:4px;display:block;max-width:none}svg{color:var(--tx)}
+img.p{width:64px;height:64px;object-fit:cover;border-radius:6px;margin-top:6px}
+.m{color:var(--mu);font-size:13px}.t{color:var(--wr);font-weight:600}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 12px;border-radius:10px;display:none;z-index:10}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px}#wn{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;border-color:var(--wr);color:var(--wr);font-weight:600;font-size:14px}
+.tw{overflow-x:auto;margin-bottom:8px}.tw table{margin-bottom:0}
+td,th{border:1px solid var(--bd);padding:4px;text-align:left;vertical-align:top}
+.d{display:none}
+#cam{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#cam.d{display:none}
+#cv{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
+#cn{color:#fff;padding:10px 12px;font-weight:600}
+.cb{display:flex;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#000}.cb>*{flex:1}
+#fl{display:block;text-align:center;background:var(--ac);color:var(--on);padding:12px;border-radius:10px;font-weight:600;margin:8px 12px 0;font-size:16px}#fl.d{display:none}
+.hid{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--bd);z-index:4}#bar.d{display:none}#bar button{padding:14px}
+.w{padding-bottom:88px}
+button,label{touch-action:manipulation}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+img.dp{width:100%;max-width:320px;border-radius:6px;margin-top:6px;display:block}img.dp.dw{max-width:100%;break-inside:avoid}#lb{position:fixed;inset:0;z-index:12;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#lb.d{display:none}#lbc{color:#fff;padding:8px 12px;font-size:13px}#lb button{border-radius:0;flex:none}#lbw{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}#lbi{display:block;width:100%;height:auto}#lbi.z{width:300%;max-width:none}
+@media print{body{background:#fff;color:#000}.np{display:none!important}.c{border:0;padding:0}.tw{overflow:visible}:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#fff;--cd:#fff;--tx:#000;--mu:#444;--bd:#999;--wr:#b45309}.c{background:#fff}}
+</style>
+<script>
+(function(){var U=['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'],n=0,t;
+function go(){if(window.qrcode||n>=U.length)return;var e=document.createElement('script');e.src=U[n++];e.async=true;e.onload=function(){clearTimeout(t);if(typeof qrReady==='function')qrReady()};e.onerror=go;document.head.appendChild(e);clearTimeout(t);t=setTimeout(go,8000)}
+go()})();
+</script>
+</head>
+<body>
+<div class="w">
+<div id="app">
+<div id="wn" class="c d" role="alert"></div>
+<h1>Задувка: учёт КОДов</h1>
+<p class="m" style="margin-top:-8px;margin-bottom:12px">Производитель работ: <b>ТОО «DVX GROUP»</b></p>
+<div class="c"><label style="margin-top:0">Номер акта</label><input type="text" id="actNo" placeholder="Например: 12"></div>
+<div class="c"><h2>Объект</h2>
+<label>Объект</label><input type="text" id="obj">
+<div class="r"><div><label>Бригада</label><input type="text" id="team"></div><div><label>Кабель марка</label><input type="text" id="cab"></div></div></div>
+
+<div class="c"><h2>Смена</h2>
+<div class="k"><div><b id="n1">0</b><span>КОДов</span></div></div>
+<p class="m" id="st"></p>
+<div class="r"><button id="bs">Начать смену</button><button id="be" class="s">Завершить смену</button></div></div>
+
+<div class="c"><h2>Добавить КОД</h2>
+<div class="r"><div><label>Следующий №</label><input type="number" id="nx" min="1"></div><div><button class="s" id="ba"></button></div></div>
+<button class="s" id="ph" style="margin-top:10px">📷 Фото места КОДа</button><div class="m" id="phs"></div>
+<h2 style="margin-top:12px">Концы кабеля в КОДе</h2><div id="en"></div>
+<button class="s" id="e3" style="margin-top:8px">+ третий конец</button>
+<button class="b" id="ad" style="margin-top:10px">Добавить КОД</button><div class="m" style="margin-top:6px">Координаты принимаются только с точностью ≤ 5 м. Включите браузеру «Точное местоположение» и режим высокой точности, встаньте на открытом месте и подождите, пока точность дойдёт до нужной. Повторное нажатие на кнопку во время поиска останавливает его.</div></div>
+
+<div class="c"><h2>Данные для акта</h2><div class="m">Заполняется вручную. Пустые поля остаются в акте пустыми, их можно дописать от руки.</div>
+<label>Длина трассы в трубе, м</label><input type="text" id="len" inputmode="decimal">
+<h2 style="margin-top:12px">Использовано</h2>
+<div class="r"><div><label>Микротрубочный пакет 2×, м</label><input type="text" id="mt" inputmode="decimal"></div><div><label>Прямой соединитель (муфта), шт.</label><input type="text" id="mf" inputmode="numeric"></div></div></div>
+<div class="c"><h2>Паспорт барабана</h2><button class="s" id="dp">📷 Паспорт барабана</button><div id="dl"></div></div>
+
+<div class="c"><h2>КОДы</h2><div id="kl"></div></div>
+<div class="c"><h2>Населённый пункт и схема трассы</h2><label>Населённый пункт (необязательно)</label><input type="text" id="town" placeholder="Можно оставить пустым"><div id="sc"></div></div>
+<div class="c"><h2>Резервная копия</h2><div class="m">Файл со всеми КОДами, паспортами барабанов и настройками. Сохраняйте в конце смены и перед очисткой браузера.</div><div class="r" style="margin-top:8px"><button class="s" id="bkx">💾 Сохранить копию</button><button class="s" id="bkl">📂 Загрузить копию</button></div><input type="file" id="bkf" class="hid" accept=".json,application/json"><div class="m" id="bks" style="margin-top:6px"></div></div>
+<button id="dc">Сформировать документ</button>
+<button class="s" id="rs" style="margin-top:8px">Очистить данные</button>
+<p class="m">Прототип: данные хранятся только в этом браузере, без сервера.</p>
+</div>
+<div id="doc" class="d"></div>
+</div>
+<div id="cam" class="d"><div id="cn"></div><video id="cv" autoplay playsinline muted></video><input type="file" id="fi" class="hid" accept="image/*" capture="environment"><label id="fl" for="fi" class="d">Снять камерой телефона</label><div class="cb"><button class="s" id="cx">Отмена</button><button id="cs">Снять</button><button class="s" id="cf">Камера</button></div></div>
+<div id="bar"><button class="b" id="b1">+ КОД</button><button class="s b" id="b2">📷 Барабан</button></div>
+<div id="lb" class="d"><div id="lbc">Нажмите на фото, чтобы увеличить. Если текст не читается, закройте и удалите снимок.</div><button class="s" id="lbx">Закрыть</button><div id="lbw"><img id="lbi" alt=""></div></div>
+<div id="msg"></div>
+<script>
+const $=s=>document.querySelector(s),K='kod-proto-v1',r2=x=>Math.round(x*100)/100,num=v=>{const t=String(v).replace(/\s/g,'').replace(',','.');return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN};
+const D=()=>({obj:'',team:'',cab:'',town:'',auto:true,next:1,tmp:1,t0:null,t1:null,kods:[],drums:[],lbk:null,actNo:'',len:'',mt:'',mf:''});
+let S=D(),ph=null,mt,rr=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+S.kods=(Array.isArray(S.kods)?S.kods:[]).map(k=>Object.assign({hist:[],ends:[]},k));S.drums=Array.isArray(S.drums)?S.drums:[];delete S.segs;
+const inSh=x=>x.ts>=S.t0&&(!S.t1||x.ts<=S.t1),cur=()=>S.t0?S.kods.filter(inSh):S.kods,curD=()=>S.t0?S.drums.filter(inSh):S.drums;
+const nk=s=>String(s).trim().replace(/\s+/g,' ').toUpperCase().replace(/[ABEKMHOPCTX]/g,c=>'АВЕКМНОРСТХ'['ABEKMHOPCTX'.indexOf(c)]);
+const WN='Память устройства заполнена: новые записи НЕ сохраняются и пропадут при перезагрузке страницы. Сформируйте акт и сохраните его.';
+const sv=q=>{const w=$('#wn');try{localStorage.setItem(K,JSON.stringify(S));w.classList.add('d');return true}catch(e){w.textContent=WN;w.classList.remove('d');if(!q)msg(WN);return false}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function msg(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(mt);mt=setTimeout(()=>m.style.display='none',3500)}
+const fd=t=>t?new Date(t).toLocaleString('ru-RU'):'—';
+const nm=k=>k.num!=null?'№ '+k.num:k.tmp;
+const MAXACC=5,okc=k=>k.lat!=null&&k.acc!=null&&k.acc<=MAXACC;
+const ll=k=>okc(k)?k.lat.toFixed(6)+', '+k.lon.toFixed(6):null;
+const noc=k=>'⚠ Координаты не получены с нужной точностью'+(k.acc!=null?' (лучшая ±'+k.acc+' м, нужно ≤ '+MAXACC+' м)':' (GPS недоступен)');
+const link=k=>'https://maps.google.com/?q='+k.lat.toFixed(6)+','+k.lon.toFixed(6)+'('+encodeURIComponent('КОД '+(k.num!=null?k.num:k.tmp))+')';
+function qr(k){if(!okc(k))return '<span class="m">нет точных координат</span>';try{const q=qrcode(0,'M');q.addData(link(k));q.make();const c=3,w=(q.getModuleCount()+8)*c;return '<img class="qi" alt="QR" style="width:'+w+'px;height:'+w+'px" src="'+q.createDataURL(c,c*4)+'">'}catch(e){return '<span class="m">QR недоступен</span>'}}
+const gps=(ms,tick)=>new Promise(r=>{if(!navigator.geolocation)return r(null);let best=null,w,t;const done=()=>{gstop=null;clearTimeout(t);navigator.geolocation.clearWatch(w);r(best)};gstop=done;w=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)};if(!best||c.acc<best.acc)best=c;if(tick)tick(best);if(best.acc<=MAXACC)done()},e=>{if(e.code===1)done()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});t=setTimeout(done,ms||30000)});
+
+let ms=null,face='environment',cb=null,cm=360,cq=.5;
+let ct=0;
+async function startCam(){const my=++ct;if(ms)ms.getTracks().forEach(t=>t.stop());ms=null;$('#fl').classList.toggle('d',cm<=1000);
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:cm>1000?3840:1280},height:{ideal:cm>1000?2160:720}},audio:false});if(my!==ct){st.getTracks().forEach(t=>t.stop());return}ms=st;$('#cv').srcObject=ms;$('#cn').textContent=$('#cn').textContent.replace(' (камера в окне недоступна)','')}
+ catch(e){if(my!==ct)return;const c=$('#cn');if(!c.textContent.endsWith('(камера в окне недоступна)'))c.textContent+=' (камера в окне недоступна)';$('#fl').classList.remove('d')}}
+function camOpen(t,max,f,q){cb=f;cm=max;cq=q||.5;$('#cn').textContent=t;$('#cam').classList.remove('d');$('#bar').classList.add('d');startCam()}
+function camClose(){ct++;if(ms)ms.getTracks().forEach(t=>t.stop());ms=null;$('#cv').srcObject=null;$('#cam').classList.add('d');$('#bar').classList.remove('d')}
+function proc(src,w,h){const c=document.createElement('canvas'),s=Math.min(1,cm/Math.max(w,h));c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(src,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',cq);camClose();cb(d)}
+$('#cs').onclick=()=>{const v=$('#cv');if(!v.videoWidth)return msg('Камера ещё не готова');proc(v,v.videoWidth,v.videoHeight)};
+$('#cx').onclick=camClose;
+$('#cf').onclick=()=>{face=face==='environment'?'user':'environment';startCam()};
+$('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.onload=()=>{proc(im,im.width,im.height);URL.revokeObjectURL(im.src)};im.onerror=()=>{URL.revokeObjectURL(im.src);msg('Не удалось открыть фото')};im.src=URL.createObjectURL(f)};
+$('#ph').onclick=()=>camOpen('Фото места КОДа',360,d=>{ph=d;$('#phs').textContent='Фото прикреплено'});
+const DI={},di=d=>d.img||DI[d.id]||'';
+const idb=(m,f)=>new Promise(r=>{try{const q=indexedDB.open('kod-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onerror=q.onblocked=()=>r(null);q.onsuccess=()=>{const c=q.result,t=c.transaction('i',m);let x;try{x=f(t.objectStore('i'))}catch(e){c.close();return r(null)}t.oncomplete=()=>{c.close();r(x&&x.result!==undefined?x.result:true)};t.onerror=t.onabort=()=>{c.close();r(null)}}}catch(e){r(null)}});
+function lb(id){const d=S.drums.find(x=>x.id===id),s=d&&di(d);if(!s)return;const i=$('#lbi');i.className='';i.src=s;$('#lbw').scrollTo(0,0);$('#lb').classList.remove('d')}
+$('#lbi').onclick=e=>e.target.classList.toggle('z');$('#lbx').onclick=()=>{$('#lb').classList.add('d');$('#lbi').removeAttribute('src')};
+let dq=null;function dd(id,b){if(dq!==id){dq=id;b.textContent='Нажмите ещё раз: удалить';setTimeout(()=>{if(dq===id){dq=null;b.textContent='Удалить'}},4000);return}dq=null;S.drums=S.drums.filter(x=>x.id!==id);delete DI[id];idb('readwrite',s=>s.delete(id));sv();R()}
+$('#dp').onclick=()=>camOpen('Паспорт барабана: текст должен читаться. Лучше снимать кнопкой «Снять камерой телефона»',2400,async d=>{const id=Date.now().toString(36),ok=await idb('readwrite',s=>s.put(d,id));DI[id]=d;S.drums.push({id:id,cab:S.cab,ts:Date.now(),img:ok?undefined:d});const sd=sv();R();lb(id);if(sd)msg(ok?'Паспорт барабана сохранён':'Паспорт сохранён в памяти страницы, места может не хватить')},.92);
+$('#b1').onclick=()=>$('#ad').click();$('#b2').onclick=()=>$('#dp').click();
+let ne=2;const E=(p,i)=>$('#'+p+i),ok4=v=>/^\d{4}$/.test(v),slack=(a,b)=>Math.abs(+b-+a);
+function mkEnds(){$('#en').innerHTML=[1,2,3].map(i=>'<div id="er'+i+'"'+(i>2?' class="d"':'')+'><label>Конец '+i+'</label><input type="text" id="ec'+i+'" placeholder="Кабель / направление (необязательно)"><div class="r" style="margin-top:6px"><input type="text" id="ea'+i+'" placeholder="Метка у входа" inputmode="numeric" maxlength="4"><input type="text" id="eb'+i+'" placeholder="Метка на конце" inputmode="numeric" maxlength="4"></div><div class="m" id="ez'+i+'"></div></div>').join('')}
+$('#en').oninput=e=>{const t=e.target;if(/^e[ab]\d$/.test(t.id))t.value=t.value.replace(/\D/g,'');if(/^e[acb]\d$/.test(t.id)){const i=t.id.slice(2),a=E('ea',i).value,b=E('eb',i).value;E('ez',i).textContent=ok4(a)&&ok4(b)?'Запас в КОДе: '+slack(a,b)+' м':''}};
+$('#e3').onclick=()=>{ne=ne===2?3:2;$('#er3').classList.toggle('d',ne===2);$('#e3').textContent=ne===2?'+ третий конец':'− убрать третий конец'};
+function readEnds(){const o=[];for(let i=1;i<=ne;i++){const a=E('ea',i).value,b=E('eb',i).value;
+ if(!ok4(a)||!ok4(b)){msg('Конец '+i+': введите обе метки, по 4 цифры');E('ea',i).scrollIntoView({block:'center'});return null}
+ const c=E('ec',i).value.trim()||S.cab.trim();
+ o.push({c:c,a:a,b:b,z:slack(a,b)})}return o}
+function clrEnds(){for(let i=1;i<=3;i++){['ec','ea','eb'].forEach(p=>E(p,i).value='');E('ez',i).textContent=''}}
+const endsHtml=k=>!k.ends?'':k.ends.map((e,i)=>'<div class="m">Конец '+(i+1)+(e.c?', каб. '+esc(e.c):'')+': '+e.a+' → '+e.b+' (запас '+e.z+' м)</div>').join('')+'<div class="m"><b>Запас в КОДе: '+k.ends.reduce((s,e)=>s+e.z,0)+' м</b></div>';
+mkEnds();
+
+$('#bs').onclick=()=>{if(S.t0&&!S.t1)return msg('Смена уже идёт');const nw=!!S.t1;if(nw)['actNo','len','mt','mf'].forEach(i=>{S[i]='';$('#'+i).value=''});S.t0=Date.now();S.t1=null;sv();R();if(nw)msg('Новая смена: поля акта очищены')};
+$('#be').onclick=()=>{if(!S.t0||S.t1)return msg('Смена не начата');S.t1=Date.now();sv();R()};
+$('#ba').onclick=()=>{S.auto=!S.auto;sv();R()};
+$('#nx').onchange=e=>{const v=parseInt(e.target.value);if(v>0){S.next=v;sv()}else e.target.value=S.next};
+let sq;const svd=()=>{clearTimeout(sq);sq=setTimeout(()=>sv(1),400)};addEventListener('pagehide',()=>sv(1));
+['obj','team','cab','town','actNo','len','mt','mf'].forEach(i=>$('#'+i).oninput=e=>{S[i]=e.target.value;svd();if(i==='town')$('#sc').innerHTML=schema()});
+
+let gstop=null;$('#ad').onclick=async()=>{if(gstop){gstop();return}
+ if(!S.t0||S.t1){msg('Сначала начните смену');return}
+ const en=readEnds();if(!en)return;const nv=parseInt($('#nx').value);if(nv>0)S.next=nv;
+ const b=$('#ad');msg('Определяю координаты…');
+ try{b._t=b.textContent;b.textContent='Ищу GPS…';let g=await gps(60000,x=>{b.textContent='GPS ±'+x.acc+' м, нужно ≤ '+MAXACC+' · нажмите, чтобы остановить'});
+ const k={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:null,tmp:null,lat:g&&g.acc<=MAXACC?g.lat:null,lon:g&&g.acc<=MAXACC?g.lon:null,acc:g?g.acc:null,man:false,ts:Date.now(),ph:ph,team:S.team,hist:[],ends:en};
+ if(S.auto){while(S.kods.some(x=>x.num===S.next))S.next++;k.num=S.next++}else k.tmp='Т-'+String(S.tmp++).padStart(3,'0');
+ S.kods.push(k);clrEnds();ph=null;$('#phs').textContent='';const sd=sv();R();
+ if(sd)msg(g&&g.acc<=MAXACC?'КОД сохранён, координаты ±'+g.acc+' м':'КОД сохранён БЕЗ координат. '+(g?'Лучшая точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м.':'GPS недоступен.')+' Выйдите на открытое место и нажмите «Уточнить координаты»')}finally{if(b._t)b.textContent=b._t}};
+async function regps(id,b){const k=S.kods.find(x=>x.id===id);if(!k)return;b.disabled=true;msg('Определяю координаты…');try{const g=await gps(30000,x=>msg('Ищу точные координаты… сейчас ±'+x.acc+' м (нужно ≤ '+MAXACC+' м)'));if(!g)return msg('GPS недоступен. Проверьте разрешение на геолокацию');if(g.acc<=MAXACC){k.lat=g.lat;k.lon=g.lon;k.acc=g.acc;sv();R();msg('Координаты сохранены: ±'+g.acc+' м')}else{if(k.lat!=null||k.acc==null||g.acc<k.acc){k.acc=g.acc;k.lat=null;k.lon=null;sv();R()}msg('Точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м. Выйдите на открытое место и повторите')}}finally{b.disabled=false}}
+
+function asg(id){const k=S.kods.find(x=>x.id===id),v=parseInt($('#a'+id).value);
+ if(!(v>0))return msg('Введите номер');
+ if(S.kods.some(x=>x.num===v))return msg('Номер '+v+' уже занят в этом объекте');
+ k.hist.push({ts:Date.now(),f:'номер',o:k.tmp,n:v,u:S.team});k.num=v;sv();R()}
+
+
+function schema(L,nt){const p=(L||S.kods).filter(okc),town=S.town&&!nt?'<div class="m" style="text-align:center;margin-bottom:6px">Населённый пункт: <b>'+esc(S.town)+'</b></div>':'';
+ if(p.length<2)return town+'<p class="m">Схема появится, когда будет 2 КОДа с координатами</p>';
+ const la=p.reduce((a,k)=>a+k.lat,0)/p.length,cx=Math.cos(la*Math.PI/180),xs=p.map(k=>k.lon*cx),ys=p.map(k=>-k.lat),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(Math.max(...xs)-x0,1e-9),h=Math.max(Math.max(...ys)-y0,1e-9),s=Math.min(250/w,140/h),X=i=>(20+(xs[i]-x0)*s).toFixed(1),Y=i=>(20+(ys[i]-y0)*s).toFixed(1);
+ return town+'<svg viewBox="0 0 300 180" width="100%" style="max-height:220px"><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+p.map((k,i)=>X(i)+','+Y(i)).join(' ')+'"/>'+p.map((k,i)=>'<rect x="'+(+X(i)-5)+'" y="'+(+Y(i)-5)+'" width="10" height="10" fill="red"/><text x="'+(+X(i)+8)+'" y="'+(+Y(i)-6)+'" font-size="11" fill="currentColor">'+esc(k.num!=null?k.num:k.tmp)+'</text>').join('')+'</svg>'}
+
+function R(){
+ $('#n1').textContent=cur().length;$('#bks').textContent=S.lbk?'Последняя копия: '+fd(S.lbk)+(S.kods.some(k=>k.ts>S.lbk)||S.drums.some(d=>d.ts>S.lbk)?' · после неё добавлены новые данные':''):(S.kods.length?'Копия ещё не сохранялась':'');
+ $('#st').textContent=!S.t0?'Смена не начата':S.t1?'Смена завершена: '+fd(S.t1):'Смена идёт с '+fd(S.t0);
+ $('#ba').textContent='Авто: '+(S.auto?'вкл':'выкл');$('#nx').value=S.next;
+ $('#kl').innerHTML=S.kods.length?S.kods.slice().reverse().map(k=>'<div class="i"><div>'+qr(k)+'</div><div><b>'+esc(nm(k))+'</b> <span class="m">'+fd(k.ts)+'</span><div class="m">'+(ll(k)?ll(k)+' (±'+k.acc+' м)':'<span class="t">'+noc(k)+'</span>')+'</div>'+endsHtml(k)+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'')+(k.num==null?'<div class="r" style="margin-top:6px"><input type="number" id="a'+k.id+'" placeholder="Присвоить №"><button class="s" onclick="asg(\''+k.id+'\')">Присвоить</button></div>':'')+(!okc(k)?'<button class="s" style="margin-top:6px" onclick="regps(\''+k.id+'\',this)">Уточнить координаты</button>':'')+'</div></div>').join(''):'<p class="m">Пока нет КОДов</p>';
+ $('#sc').innerHTML=schema();
+ $('#dl').innerHTML=S.drums.map(d=>'<div class="m" style="margin-top:8px">Паспорт барабана'+(d.cab?', кабель '+esc(d.cab):'')+', '+fd(d.ts)+'</div>'+(di(d)?'<img class="dp" alt="" onclick="lb(\''+d.id+'\')" src="'+di(d)+'"><div class="m">Нажмите на фото, чтобы увеличить</div>':'<div class="m">Загрузка фото…</div>')+'<button class="s" style="margin-top:6px" onclick="dd(\''+d.id+'\',this)">Удалить</button>').join('')}
+
+function bd(){
+ const kr=cur().map(k=>'<tr><td>'+esc(nm(k))+(k.hist.length?'<br><span class="m">был '+esc(k.hist[0].o)+'</span>':'')+'</td><td>'+fd(k.ts)+'</td><td>'+(ll(k)?ll(k)+'<br><span class="m">GPS, ±'+k.acc+' м</span>':'<span style="color:#b45309">'+noc(k)+'</span>')+'</td><td>'+endsHtml(k)+'</td><td>'+qr(k)+'</td><td>'+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'—')+'</td></tr>').join('');
+ $('#doc').innerHTML='<div class="c"><button class="s np" onclick="bk()">← Назад</button><h1>Акт регистрации КОДов и задувки № '+((S.actNo||'').trim()?'<u>'+esc(S.actNo.trim())+'</u>':'______')+'</h1>'
+ +'<p>Производитель работ: <b>ТОО «DVX GROUP»</b><br>Объект: <b>'+esc(S.obj||'—')+'</b><br>Населённый пункт: <b>'+esc(S.town||'—')+'</b><br>Бригада: <b>'+esc(S.team||'—')+'</b><br>Смена: '+fd(S.t0)+' — '+(S.t1?fd(S.t1):'не завершена, данные неполные')+'<br>Сформирован: '+fd(Date.now())+'</p>'+(cur().some(k=>!okc(k))?'<p style="color:#b45309"><b>Внимание:</b> у '+cur().filter(k=>!okc(k)).length+' КОД(ов) нет координат с точностью не хуже ±'+MAXACC+' м. QR для них не выводится.</p>':'')
+ +'<h2>Длина трассы в трубе</h2><div class="tw"><table><tr><th>Длина в трубе, м</th></tr><tr><td style="height:2.4em">'+esc(S.len||'')+'</td></tr></table></div>'
+ +'<h2>КОДы ('+cur().length+')</h2><div class="tw"><table><tr><th>КОД</th><th>Время</th><th>Координаты</th><th>Концы кабеля</th><th>QR</th><th>Фото</th></tr>'+(kr||'<tr><td colspan="6">нет</td></tr>')+'</table></div>'
+ +'<h2>Использовано</h2><div class="tw"><table><tr><th>Наименование</th><th>Количество</th></tr><tr><td>Микротрубочный пакет 2×, м</td><td style="height:2.4em">'+esc(S.mt||'')+'</td></tr><tr><td>Прямой соединитель (муфта), шт.</td><td style="height:2.4em">'+esc(S.mf||'')+'</td></tr></table></div>'
+ +'<h2>Паспорта барабанов ('+curD().length+')</h2>'+(curD().map(d=>'<p class="m">Кабель '+esc(d.cab||'—')+', '+fd(d.ts)+'</p><img class="dp dw" alt="" src="'+di(d)+'">').join('')||'<p class="m">нет</p>')+'<h2>Схема трассы</h2>'+schema(cur(),1)
+ +'<p class="m">QR-код каждого КОДа содержит ссылку на точку на карте: наведите камеру телефона, и откроется место. Запас в КОДе — разница между меткой у входа и меткой на конце кабеля.</p>'
+ +'<button class="np" onclick="window.print()" style="margin-top:12px">🖨 Печать / сохранить как PDF</button><p class="m np">В окне печати выберите «Сохранить как PDF».</p></div>';
+ }
+$('#dc').onclick=()=>{bd();if(!window.qrcode&&S.kods.some(okc))msg('QR-коды ещё не загрузились (нужна связь): появятся в акте, как только загрузятся');$('#app').classList.add('d');$('#bar').classList.add('d');$('#doc').classList.remove('d');scrollTo(0,0)};
+function bk(){$('#doc').classList.add('d');$('#app').classList.remove('d');$('#bar').classList.remove('d')}
+
+function qrReady(){R();if(!$('#doc').classList.contains('d'))bd()}
+function fill(){['obj','team','cab','town','actNo','len','mt','mf'].forEach(i=>$('#'+i).value=S[i]||'');R()}
+/* --- резервная копия --- */
+const nn=v=>typeof v==='number'&&isFinite(v)?v:null,ss=v=>v==null?'':String(v).slice(0,200),idok=v=>typeof v==='string'&&/^[a-z0-9]{1,40}$/i.test(v),imok=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+const cleanK=k=>{if(!k||!idok(k.id)||nn(k.ts)==null)return null;return{id:k.id,num:nn(k.num),tmp:k.tmp==null?null:ss(k.tmp),lat:nn(k.lat),lon:nn(k.lon),acc:nn(k.acc),man:!!k.man,ts:k.ts,ph:imok(k.ph)?k.ph:null,team:ss(k.team),hist:(Array.isArray(k.hist)?k.hist:[]).slice(0,50).map(h=>({ts:nn(h&&h.ts)||0,f:ss(h&&h.f),o:ss(h&&h.o),n:ss(h&&h.n),u:ss(h&&h.u)})),ends:(Array.isArray(k.ends)?k.ends:[]).slice(0,3).filter(e=>e&&/^\d{4}$/.test(e.a)&&/^\d{4}$/.test(e.b)).map(e=>({c:ss(e.c),a:e.a,b:e.b,z:nn(e.z)!=null?nn(e.z):Math.abs(+e.b-+e.a)}))}};
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
+$('#bkx').onclick=async()=>{
+ const imgs={};S.drums.forEach(d=>{const v=di(d);if(v)imgs[d.id]=v});
+ const json=JSON.stringify({app:'kod-proto',v:1,saved:Date.now(),S:{actNo:S.actNo,len:S.len,mt:S.mt,mf:S.mf,obj:S.obj,team:S.team,cab:S.cab,town:S.town,auto:S.auto,next:S.next,tmp:S.tmp,t0:S.t0,t1:S.t1},kods:S.kods,drums:S.drums.map(d=>({id:d.id,cab:d.cab,ts:d.ts})),imgs:imgs}),name='kod-backup-'+stamp()+'.json';
+ let dl=null;try{dl=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+ try{
+  if(dl)await dl.save({filename:name,data:json});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  S.lbk=Date.now();sv(1);R();msg(dl?'Резервная копия сохранена':'Файл отправлен на скачивание')
+ }catch(e){const c=e&&e.code;msg(c==='declined'?'Сохранение отменено':c==='host_unavailable'?'Здесь нельзя сохранять файлы: откройте страницу в браузере':'Не удалось сохранить копию'+(c?' ('+c+')':''))}};
+$('#bkl').onclick=()=>$('#bkf').click();
+$('#bkf').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());
+  if(!d||d.app!=='kod-proto'||!Array.isArray(d.kods))return msg('Это не файл резервной копии этого инструмента');
+  const empty=!S.kods.length&&!S.drums.length&&!S.obj&&!S.t0,have=new Set(S.kods.map(k=>k.id)),haveD=new Set(S.drums.map(x=>x.id)),add=d.kods.map(cleanK).filter(k=>k&&!have.has(k.id)),imgs=d.imgs&&typeof d.imgs==='object'?d.imgs:{};let nd=0;
+  for(const x of(Array.isArray(d.drums)?d.drums:[])){if(!x||!idok(x.id)||haveD.has(x.id)||!imok(imgs[x.id]))continue;const im=imgs[x.id],ok=await idb('readwrite',q=>q.put(im,x.id));DI[x.id]=im;S.drums.push({id:x.id,cab:ss(x.cab),ts:nn(x.ts)||Date.now(),img:ok?undefined:im});nd++}
+  S.kods=S.kods.concat(add).sort((a,b)=>a.ts-b.ts);S.drums.sort((a,b)=>a.ts-b.ts);
+  const t=d.S||{};if(empty){S.actNo=ss(t.actNo);S.len=ss(t.len);S.mt=ss(t.mt);S.mf=ss(t.mf);S.obj=ss(t.obj);S.team=ss(t.team);S.cab=ss(t.cab);S.town=ss(t.town);S.auto=t.auto!==false;S.next=Math.max(1,parseInt(t.next)||1);S.tmp=Math.max(1,parseInt(t.tmp)||1);S.t0=nn(t.t0);S.t1=nn(t.t1)}
+  S.kods.forEach(k=>{if(k.num!=null&&k.num>=S.next)S.next=k.num+1});
+  const sd=sv();fill();const skip=d.kods.length-add.length;
+  msg('Загружено: КОДов '+add.length+', паспортов '+nd+(skip?'. Пропущено (уже есть или повреждены): '+skip:'')+(empty?'':'. Добавлено к текущим данным')+(sd?'':'. Внимание: не хватило места для сохранения'))
+ }catch(err){msg('Не удалось прочитать файл копии')}};
+$('#rs').onclick=()=>{if(!rr){rr=1;$('#rs').textContent='Нажмите ещё раз: данные будут удалены';setTimeout(()=>{rr=0;$('#rs').textContent='Очистить данные'},4000);return}
+ S=D();for(const x in DI)delete DI[x];idb('readwrite',s=>s.clear());sv();rr=0;ph=null;$('#phs').textContent='';$('#rs').textContent='Очистить данные';fill()};
+fill();
+Promise.all(S.drums.filter(d=>!d.img).map(async d=>{const v=await idb('readonly',s=>s.get(d.id));if(typeof v==='string')DI[d.id]=v})).then(()=>{R();if(!$('#doc').classList.contains('d'))bd()});
+</script>
+</body>
+</html>
