@@ -1,4 +1,4 @@
-const prefix='zaduvka:'+self.registration.scope+':',version=prefix+'2.2'
+const prefix='zaduvka:'+self.registration.scope+':',version=prefix+'3.0'
 const root=new URL('./',self.location).href
 const files=['index.html','app.webmanifest','fiber.svg'].map(f=>root+f)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
