@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Задувка: прототип учёта КОДов</title>
+<title>Задувка · Учёт КОДов</title>
 <style>
 :root{--bg:#f4f6f8;--cd:#fff;--tx:#161b22;--mu:#5d6876;--ac:#0b63c5;--on:#fff;--bd:#d9dee5;--wr:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1318;--cd:#1a2029;--tx:#e7ebf0;--mu:#9aa5b3;--ac:#5aa2f0;--on:#0b1220;--bd:#2c3542;--wr:#f0a04b}}
@@ -34,199 +34,1686 @@ td,th{border:1px solid var(--bd);padding:4px;text-align:left;vertical-align:top}
 #cv{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
 #cn{color:#fff;padding:10px 12px;font-weight:600}
 .cb{display:flex;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#000}.cb>*{flex:1}
-#fl{display:block;text-align:center;background:var(--ac);color:var(--on);padding:12px;border-radius:10px;font-weight:600;margin:8px 12px 0;font-size:16px}#fl.d{display:none}
+#fl{display:block;text-align:center;background:var(--ac);color:var(--on);padding:12px;border-radius:10px;font-weight:600;margin:8px 12px 0;font-size:16px}#fgl{display:block;text-align:center;background:#3a3f47;color:#fff;padding:12px;border-radius:10px;font-weight:600;margin:8px 12px 0;font-size:16px}#fl.d{display:none}
 .hid{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 #bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--bd);z-index:4}#bar.d{display:none}#bar button{padding:14px}
 .w{padding-bottom:88px}
 button,label{touch-action:manipulation}
 input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
-img.dp{width:100%;max-width:320px;border-radius:6px;margin-top:6px;display:block}img.dp.dw{max-width:100%;break-inside:avoid}#lb{position:fixed;inset:0;z-index:12;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#lb.d{display:none}#lbc{color:#fff;padding:8px 12px;font-size:13px}#lb button{border-radius:0;flex:none}#lbw{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}#lbi{display:block;width:100%;height:auto}#lbi.z{width:300%;max-width:none}
+img.dp{width:100%;max-width:320px;border-radius:6px;margin-top:6px;display:block}img.dp.dw{width:auto;max-width:65%;max-height:130mm;break-inside:avoid}@media print{h2{break-after:avoid}.nb,tr{break-inside:avoid}}#lb{position:fixed;inset:0;z-index:12;background:#000;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#lb.d{display:none}#lbc{color:#fff;padding:8px 12px;font-size:13px}#lb button{border-radius:0;flex:none}#lbw{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}#lbi{display:block;width:100%;height:auto}#lbi.z{width:300%;max-width:none}
 @media print{body{background:#fff;color:#000}.np{display:none!important}.c{border:0;padding:0}.tw{overflow:visible}:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#fff;--cd:#fff;--tx:#000;--mu:#444;--bd:#999;--wr:#b45309}.c{background:#fff}}
-</style>
-<script>
-(function(){var U=['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'],n=0,t;
-function go(){if(window.qrcode||n>=U.length)return;var e=document.createElement('script');e.src=U[n++];e.async=true;e.onload=function(){clearTimeout(t);if(typeof qrReady==='function')qrReady()};e.onerror=go;document.head.appendChild(e);clearTimeout(t);t=setTimeout(go,8000)}
-go()})();
-</script>
-</head>
-<body>
-<div class="w">
-<div id="app">
-<div id="wn" class="c d" role="alert"></div>
-<h1>Задувка: учёт КОДов</h1>
-<p class="m" style="margin-top:-8px;margin-bottom:12px">Производитель работ: <b>ТОО «DVX GROUP»</b></p>
-<div class="c"><label style="margin-top:0">Номер акта</label><input type="text" id="actNo" placeholder="Например: 12"></div>
+ 
+select,input[type=date],input[type=month],textarea{display:block;width:100%;max-width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+nav{position:sticky;top:0;z-index:3;padding:8px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg)}
+nav button{font-size:14px;padding:11px 2px}
+.hero{background:#113657;color:white;border-radius:16px;padding:16px;overflow-wrap:anywhere}
+.hero .m,.hero span{color:#d2e4ee}.hero h1{margin:8px 0 14px}.hero .k{grid-template-columns:repeat(3,1fr);text-align:left}
+.hero .k b{font-size:19px}.hero small{color:#80e2cd;font-weight:650;letter-spacing:1px}
+.row{padding:10px 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}.row button,.compact{font-size:14px;padding:10px 6px;margin-top:6px}
+select+button,.c>button,dialog button{margin-top:8px}
+dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);border-radius:14px;color:var(--tx);max-height:90dvh}dialog::backdrop{background:#06193399}
+#msg{pointer-events:none}#wn{z-index:7}#app,td{overflow-wrap:anywhere}#kl .i{display:block}.qi{width:88px;float:right;max-width:35%}.i{display:flow-root}
+#doc .qi{max-width:none;width:76px}#doc h2{margin-top:14px}summary{cursor:pointer;font-weight:bold}
+.branch{padding:8px 0 2px 12px;border-left:2px solid var(--ac);margin:3px 0 0 6px}.branch small{color:var(--mu)}
+@media print{.w{padding:0;max-width:none}#doc table{font-size:10px}#doc .qi{width:23mm}#msg,dialog{display:none!important}img{max-width:100%}}
+</style><link rel="manifest" href="./app.webmanifest"><meta name="theme-color" content="#113657">
+</head><body><div class="w"><div id="app" inert><div id="wn" class="c d" role="alert"></div>
+<div class="hero"><small>ВОЛС　 /　ЗАДУВКА</small><h1 id="title">Открываем журнал…</h1><div class="k" id="metrics"></div><div class="m" style="margin-top:12px" id="state"></div></div>
+<nav id="tabs"></nav>
+<section id="tab0">
+<div class="c"><h2>Добавить точку</h2>
+<div class="r"><div><label>Следующий №</label><input type="number" id="nx" min="1"></div><div><button class="s" id="ba"></button></div></div>
+<label>Название точки (пусто = КОД)</label><input type="text" id="pn" list="pnl" placeholder="КОД"><datalist id="pnl"></datalist><button class="s" id="ph" style="margin-top:10px">📷 Фото места</button><div class="m" id="phs"></div>
+<h2 style="margin-top:12px">Концы кабеля в точке (до 5)</h2><div id="en"></div>
+<div class="r" style="margin-top:8px"><button class="s" id="e3">+ Добавить конец</button><button class="s" id="e4">− Убрать конец</button></div>
+<button class="b" id="ad" style="margin-top:10px">Добавить точку</button><div class="m" style="margin-top:6px">Координаты принимаются только с точностью ≤ <b id="ma">5</b> м. Включите браузеру «Точное местоположение» и режим высокой точности, встаньте на открытом месте и подождите, пока точность дойдёт до нужной. Повторное нажатие на кнопку во время поиска останавливает его.</div><label>Допустимая погрешность GPS, м</label><input type="number" id="mxa" min="1" max="50" step="1"></div>
+<div class="c"><h2>Точки</h2><div id="kl"></div></div>
+</section>
+<section class="d" id="tab1">
+<div class="c"><h2>Барабаны</h2><button onclick="formFor('drums')">Добавить барабан</button><div id="dl"></div></div>
+<div class="c"><h2>Участки и ответвления</h2><div class="m">Выберите два свободных конца одного кабеля. Для ответвления выберите другой конец той же точки. Метки у входов определяют длину в трубе.</div><button onclick="formFor('segments')">Связать точки</button><div id="segments"></div></div>
+<div class="c"><h2>Населённый пункт и схема трассы</h2><label>Населённый пункт (необязательно)</label><input type="text" id="town" placeholder="Можно оставить пустым"><div id="sc"></div></div>
+</section>
+<section class="d" id="tab2"><div class="c"><h2>Журнал работ</h2><button onclick="formFor('days')">Добавить день</button><div id="days"></div></div>
+<div class="c"><h2>Дефекты</h2><button onclick="formFor('faults')">Зафиксировать дефект</button><div id="faults"></div></div>
+<div class="c"><h2>Операции задувки</h2><button onclick="formFor('runs')">Добавить операцию</button><div id="runs"></div></div>
+<div class="c"><h2>Итоги за месяц</h2><label>По всем актам на устройстве</label><input type="month" id="period"><div id="month"></div><button class="s" onclick="excel(true)">Excel за месяц</button></div></section>
+<section class="d" id="tab3">
+<div class="c"><h2>Акты и объекты</h2><button onclick="newAct()">Создать новый акт</button><div id="archive"></div></div>
+<div class="c"><label style="margin-top:0">Номер акта</label><input type="text" id="actNo" placeholder="Например: 12"><label>Дата акта</label><input type="date" id="dAct"><div class="r"><div><label>Работы с</label><input type="date" id="dFrom"></div><div><label>Работы по</label><input type="date" id="dTo"></div></div></div>
 <div class="c"><h2>Объект</h2>
 <label>Объект</label><input type="text" id="obj">
-<div class="r"><div><label>Бригада</label><input type="text" id="team"></div><div><label>Кабель марка</label><input type="text" id="cab"></div></div></div>
-
-<div class="c"><h2>Смена</h2>
-<div class="k"><div><b id="n1">0</b><span>КОДов</span></div></div>
-<p class="m" id="st"></p>
-<div class="r"><button id="bs">Начать смену</button><button id="be" class="s">Завершить смену</button></div></div>
-
-<div class="c"><h2>Добавить КОД</h2>
-<div class="r"><div><label>Следующий №</label><input type="number" id="nx" min="1"></div><div><button class="s" id="ba"></button></div></div>
-<button class="s" id="ph" style="margin-top:10px">📷 Фото места КОДа</button><div class="m" id="phs"></div>
-<h2 style="margin-top:12px">Концы кабеля в КОДе</h2><div id="en"></div>
-<button class="s" id="e3" style="margin-top:8px">+ третий конец</button>
-<button class="b" id="ad" style="margin-top:10px">Добавить КОД</button><div class="m" style="margin-top:6px">Координаты принимаются только с точностью ≤ 5 м. Включите браузеру «Точное местоположение» и режим высокой точности, встаньте на открытом месте и подождите, пока точность дойдёт до нужной. Повторное нажатие на кнопку во время поиска останавливает его.</div></div>
-
-<div class="c"><h2>Данные для акта</h2><div class="m">Заполняется вручную. Пустые поля остаются в акте пустыми, их можно дописать от руки.</div>
+<div class="r"><div><label>Бригада</label><input type="text" id="team"></div><div><label>Кабель марка</label><input type="text" id="cab"></div></div><label>Труба (название)</label><input type="text" id="pipe" placeholder="Например: труба 40"></div>
+<div class="c"><h2>Данные для акта</h2><div class="m">Длина в трубе и число КОДов подставляются автоматически. Их можно исправить вручную. Пустые поля остаются в акте пустыми, их можно дописать от руки. Если «КОД, шт.» пусто, в акте будет число КОДов по точкам этого акта.</div>
 <label>Длина трассы в трубе, м</label><input type="text" id="len" inputmode="decimal">
 <h2 style="margin-top:12px">Использовано</h2>
-<div class="r"><div><label>Микротрубочный пакет 2×, м</label><input type="text" id="mt" inputmode="decimal"></div><div><label>Прямой соединитель (муфта), шт.</label><input type="text" id="mf" inputmode="numeric"></div></div></div>
-<div class="c"><h2>Паспорт барабана</h2><button class="s" id="dp">📷 Паспорт барабана</button><div id="dl"></div></div>
+<div class="r"><div><label>КОД, шт.</label><input type="text" id="kc" inputmode="numeric"></div><div><label>Маркеры, шт.</label><input type="text" id="mk" inputmode="numeric"></div></div><div class="r"><div><label>Труба, м</label><input type="text" id="mt" inputmode="decimal"></div><div><label>Прямой соединитель (муфта), шт.</label><input type="text" id="mf" inputmode="numeric"></div></div></div>
+<div class="c"><h2>Проверка акта</h2><div id="issues"></div><button id="dc">Сформировать документ</button>
+<button class="s" onclick="excel(false)">Скачать Excel</button></div><div class="c"><h2>Резервная копия</h2><div class="m">Все акты и фотографии в одном файле. Импорт добавляет отдельные акты. Сохраняйте в конце рабочего дня и перед очисткой браузера.</div><div class="r" style="margin-top:8px"><button class="s" id="bkx">💾 Сохранить копию</button><button class="s" id="bkl">📂 Загрузить копию</button></div><input type="file" id="bkf" class="hid" accept=".json,application/json"><div class="m" id="bks" style="margin-top:6px"></div></div>
 
-<div class="c"><h2>КОДы</h2><div id="kl"></div></div>
-<div class="c"><h2>Населённый пункт и схема трассы</h2><label>Населённый пункт (необязательно)</label><input type="text" id="town" placeholder="Можно оставить пустым"><div id="sc"></div></div>
-<div class="c"><h2>Резервная копия</h2><div class="m">Файл со всеми КОДами, паспортами барабанов и настройками. Сохраняйте в конце смены и перед очисткой браузера.</div><div class="r" style="margin-top:8px"><button class="s" id="bkx">💾 Сохранить копию</button><button class="s" id="bkl">📂 Загрузить копию</button></div><input type="file" id="bkf" class="hid" accept=".json,application/json"><div class="m" id="bks" style="margin-top:6px"></div></div>
-<button id="dc">Сформировать документ</button>
-<button class="s" id="rs" style="margin-top:8px">Очистить данные</button>
-<p class="m">Прототип: данные хранятся только в этом браузере, без сервера.</p>
+<div class="c"><h2>Корзина</h2><div id="trash"></div></div><p class="m">Данные остаются в этом браузере. Перед сменой телефона, адреса страницы или очисткой браузера скачайте копию. Фотографии и координаты входят в неё. Не загружайте копию в публичный репозиторий.</p></section>
+<dialog id="dlg"><form method="dialog" id="editForm"></form></dialog>
 </div>
 <div id="doc" class="d"></div>
 </div>
-<div id="cam" class="d"><div id="cn"></div><video id="cv" autoplay playsinline muted></video><input type="file" id="fi" class="hid" accept="image/*" capture="environment"><label id="fl" for="fi" class="d">Снять камерой телефона</label><div class="cb"><button class="s" id="cx">Отмена</button><button id="cs">Снять</button><button class="s" id="cf">Камера</button></div></div>
-<div id="bar"><button class="b" id="b1">+ КОД</button><button class="s b" id="b2">📷 Барабан</button></div>
+<div id="cam" class="d"><div id="cn"></div><video id="cv" autoplay playsinline muted></video><input type="file" id="fi" class="hid" accept="image/*" capture="environment"><label id="fl" for="fi" class="d">Снять камерой телефона</label><input type="file" id="fg" class="hid" accept="image/*"><label id="fgl" for="fg">Выбрать из галереи</label><div class="cb"><button class="s" id="cx">Отмена</button><button id="cs">Снять</button><button class="s" id="cf">Камера</button></div></div>
+<div id="bar" inert><button class="b" id="b1">+ Точка</button><button class="s b" id="b2">Акт / PDF</button></div>
 <div id="lb" class="d"><div id="lbc">Нажмите на фото, чтобы увеличить. Если текст не читается, закройте и удалите снимок.</div><button class="s" id="lbx">Закрыть</button><div id="lbw"><img id="lbi" alt=""></div></div>
 <div id="msg"></div>
 <script>
+/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+const QR=(()=>{const modules={'./QR8bitByte':function(module,require){var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+},'./QRBitBuffer':function(module,require){function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+},'./QRErrorCorrectLevel':function(module,require){module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+},'./QRMaskPattern':function(module,require){module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+},'./QRMath':function(module,require){var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+},'./QRMode':function(module,require){module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+},'./QRPolynomial':function(module,require){var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+},'./QRRSBlock':function(module,require){var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+},'./QRUtil':function(module,require){var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+},'./index':function(module,require){//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+}};const cache={};function require(n){if(!cache[n]){const m=cache[n]={exports:{}};modules[n](m,require)}return cache[n].exports}return require("./index")})();
 const $=s=>document.querySelector(s),K='kod-proto-v1',r2=x=>Math.round(x*100)/100,num=v=>{const t=String(v).replace(/\s/g,'').replace(',','.');return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN};
-const D=()=>({obj:'',team:'',cab:'',town:'',auto:true,next:1,tmp:1,t0:null,t1:null,kods:[],drums:[],lbk:null,actNo:'',len:'',mt:'',mf:''});
+const D=()=>({obj:'',team:'',cab:'',town:'',auto:true,next:1,tmp:1,kods:[],drums:[],lbk:null,dr:null,actNo:'',len:'',mt:'',mf:'',dAct:'',dFrom:'',dTo:'',pipe:'',kc:'',mk:'',lim:5});
 let S=D(),ph=null,mt,rr=0;
-try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
-S.kods=(Array.isArray(S.kods)?S.kods:[]).map(k=>Object.assign({hist:[],ends:[]},k));S.drums=Array.isArray(S.drums)?S.drums:[];delete S.segs;
-const inSh=x=>x.ts>=S.t0&&(!S.t1||x.ts<=S.t1),cur=()=>S.t0?S.kods.filter(inSh):S.kods,curD=()=>S.t0?S.drums.filter(inSh):S.drums;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10),today=(d=new Date())=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+let db,acts=[],revision=0,ready=false,queued=Promise.resolve(true),current=0,offline='Проверка офлайн-режима'
+const blank=()=>({...D(),id:uid(),segments:[],faults:[],runs:[],days:[],trash:[],dAct:today()})
+function warn(t){$('#wn').textContent=t;$('#wn').classList.toggle('d',!t)}
+function storeAct(a,batch){
+ return new Promise(resolve=>{
+ const tx=db.transaction('acts','readwrite'),os=tx.objectStore('acts'),q=os.get('meta')
+ let conflict=false
+ q.onsuccess=()=>{if((q.result?.revision||0)!==revision){conflict=true;tx.abort();return}
+ for(const x of batch||[a])os.put(x,x.id)
+ os.put({revision:revision+1,active:a.id},'meta')}
+ tx.oncomplete=()=>{revision++;warn('');resolve(true)}
+ tx.onabort=()=>{warn(conflict?'Другая вкладка изменила журнал. Скачайте копию и обновите страницу.':'Запись не сохранена. Скачайте копию и проверьте память устройства.');resolve(false)}
+ })
+}
+function sv(q,batch){
+ if(!ready)return false
+ clearTimeout(sq)
+ const a=S
+ queued=queued.then(()=>storeAct(a,batch)).catch(()=>{warn('Ошибка сохранения. Скачайте резервную копию.');return false})
+ return true
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ready)sv()})
+function restoreDraft(){
+ const d=S.dr||{};clrEnds();setNe(+d.ne||2);$('#pn').value=d.pn||''
+ ;(d.e||[]).slice(0,5).forEach(([c,a,b],j)=>{let i=j+1;E('ec',i).value=c;E('ea',i).value=a;E('eb',i).value=b;E('ez',i).textContent=ok4(a)&&ok4(b)?'Запас в КОДе: '+slack(a,b)+' м':''})
+ ph=imok(d.ph)?d.ph:null;$('#phs').textContent=ph?'Фото прикреплено':''
+}
+async function boot(){
+ try{
+ const rows=await new Promise((resolve,reject)=>{
+ const req=indexedDB.open('zaduvka-v2-'+new URL('.',location.href).pathname,1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('acts')
+ req.onblocked=req.onerror=reject
+ req.onsuccess=()=>{db=req.result;db.onversionchange=()=>db.close();const q=db.transaction('acts').objectStore('acts').getAll();q.onsuccess=()=>resolve(q.result);q.onerror=reject}
+ })
+ const meta=rows.find(x=>x.active);revision=meta?.revision||0;acts=rows.filter(x=>x.id)
+ if(!acts.length){
+ let old=JSON.parse(localStorage.getItem(K)||'null')
+ if(old)for(const d of old.drums||[])if(!d.img)d.img=await idb('readonly',s=>s.get(d.id))
+ acts=[old?normalize(old):blank()]
+ }
+ S=acts.find(x=>x.id===meta?.active)||acts[0];ready=true
+ if(!meta){sv();await queued}
+ $('#period').value=today().slice(0,7);restoreDraft();fill();tab(S.obj||S.kods.length?0:3)
+ $('#app').inert=$('#bar').inert=false
+ }catch(e){console.error(e);warn('Журнал не открылся. Проверьте доступ к хранилищу браузера и перезагрузите страницу. Не очищайте данные.');return}
+ try{if(!navigator.serviceWorker||location.protocol==='file:')throw Error()
+ const reg=await navigator.serviceWorker.register('./sw.js');await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,15000))]);offline='Готово к работе без сети'
+ }catch{offline='Офлайн-запуск не подтверждён'}
+ summary()
+}
+const cur=()=>S.kods,curD=()=>S.drums;
 const nk=s=>String(s).trim().replace(/\s+/g,' ').toUpperCase().replace(/[ABEKMHOPCTX]/g,c=>'АВЕКМНОРСТХ'['ABEKMHOPCTX'.indexOf(c)]);
 const WN='Память устройства заполнена: новые записи НЕ сохраняются и пропадут при перезагрузке страницы. Сформируйте акт и сохраните его.';
-const sv=q=>{const w=$('#wn');try{localStorage.setItem(K,JSON.stringify(S));w.classList.add('d');return true}catch(e){w.textContent=WN;w.classList.remove('d');if(!q)msg(WN);return false}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msg(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(mt);mt=setTimeout(()=>m.style.display='none',3500)}
 const fd=t=>t?new Date(t).toLocaleString('ru-RU'):'—';
-const nm=k=>k.num!=null?'№ '+k.num:k.tmp;
-const MAXACC=5,okc=k=>k.lat!=null&&k.acc!=null&&k.acc<=MAXACC;
+const nm=k=>k.name?k.name:'КОД '+(k.num!=null?k.num:k.tmp);
+let MAXACC=5;const fdate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('.'):'';const okc=k=>k.lat!=null&&k.lon!=null&&k.acc!=null&&k.acc<=MAXACC;
 const ll=k=>okc(k)?k.lat.toFixed(6)+', '+k.lon.toFixed(6):null;
-const noc=k=>'⚠ Координаты не получены с нужной точностью'+(k.acc!=null?' (лучшая ±'+k.acc+' м, нужно ≤ '+MAXACC+' м)':' (GPS недоступен)');
-const link=k=>'https://maps.google.com/?q='+k.lat.toFixed(6)+','+k.lon.toFixed(6)+'('+encodeURIComponent('КОД '+(k.num!=null?k.num:k.tmp))+')';
-function qr(k){if(!okc(k))return '<span class="m">нет точных координат</span>';try{const q=qrcode(0,'M');q.addData(link(k));q.make();const c=3,w=(q.getModuleCount()+8)*c;return '<img class="qi" alt="QR" style="width:'+w+'px;height:'+w+'px" src="'+q.createDataURL(c,c*4)+'">'}catch(e){return '<span class="m">QR недоступен</span>'}}
-const gps=(ms,tick)=>new Promise(r=>{if(!navigator.geolocation)return r(null);let best=null,w,t;const done=()=>{gstop=null;clearTimeout(t);navigator.geolocation.clearWatch(w);r(best)};gstop=done;w=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)};if(!best||c.acc<best.acc)best=c;if(tick)tick(best);if(best.acc<=MAXACC)done()},e=>{if(e.code===1)done()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});t=setTimeout(done,ms||30000)});
+let WAIT=null;
+const noc=k=>k.id===WAIT?'⏳ Идёт поиск координат…':'⚠ Координаты не получены с нужной точностью'+(k.acc!=null?' (лучшая ±'+k.acc+' м, нужно ≤ '+MAXACC+' м)':' (замера нет)');
+
+function qr(k){if(!okc(k))return '';const q=new QR(0,0);q.addData('geo:'+k.lat.toFixed(6)+','+k.lon.toFixed(6));q.make();let n=q.getModuleCount(),path='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))path+='M'+j+' '+i+'h1v1h-1z';return '<svg class="qi" viewBox="-4 -4 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><path fill="black" d="'+path+'"/></svg>'}
+const gps=(ms,tick,reg)=>new Promise(r=>{if(!navigator.geolocation)return r(null);let best=null,w,t;const done=()=>{clearTimeout(t);navigator.geolocation.clearWatch(w);r(best)};w=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.ceil(p.coords.accuracy)};if(!best||c.acc<best.acc)best=c;if(tick)tick(best);if(best.acc<=MAXACC)done()},e=>{if(e.code===1)done()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});t=setTimeout(done,ms||30000);if(reg)reg(done)});
+function setFix(k,g){if(!g)return false;if(g.acc<=MAXACC){k.lat=g.lat;k.lon=g.lon;k.acc=g.acc;return true}if(k.lat==null&&(k.acc==null||g.acc<k.acc))k.acc=g.acc;return false}
 
 let ms=null,face='environment',cb=null,cm=360,cq=.5;
 let ct=0;
-async function startCam(){const my=++ct;if(ms)ms.getTracks().forEach(t=>t.stop());ms=null;$('#fl').classList.toggle('d',cm<=1000);
+async function startCam(){const my=++ct;if(ms)ms.getTracks().forEach(t=>t.stop());ms=null;$('#fl').classList.remove('d');
  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:cm>1000?3840:1280},height:{ideal:cm>1000?2160:720}},audio:false});if(my!==ct){st.getTracks().forEach(t=>t.stop());return}ms=st;$('#cv').srcObject=ms;$('#cn').textContent=$('#cn').textContent.replace(' (камера в окне недоступна)','')}
  catch(e){if(my!==ct)return;const c=$('#cn');if(!c.textContent.endsWith('(камера в окне недоступна)'))c.textContent+=' (камера в окне недоступна)';$('#fl').classList.remove('d')}}
 function camOpen(t,max,f,q){cb=f;cm=max;cq=q||.5;$('#cn').textContent=t;$('#cam').classList.remove('d');$('#bar').classList.add('d');startCam()}
-function camClose(){ct++;if(ms)ms.getTracks().forEach(t=>t.stop());ms=null;$('#cv').srcObject=null;$('#cam').classList.add('d');$('#bar').classList.remove('d')}
+let reopen=false;function camClose(){if(reopen){reopen=false;$("#dlg").showModal()}ct++;if(ms)ms.getTracks().forEach(t=>t.stop());ms=null;$('#cv').srcObject=null;$('#cam').classList.add('d');$('#bar').classList.remove('d')}
 function proc(src,w,h){const c=document.createElement('canvas'),s=Math.min(1,cm/Math.max(w,h));c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(src,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',cq);camClose();cb(d)}
 $('#cs').onclick=()=>{const v=$('#cv');if(!v.videoWidth)return msg('Камера ещё не готова');proc(v,v.videoWidth,v.videoHeight)};
 $('#cx').onclick=camClose;
 $('#cf').onclick=()=>{face=face==='environment'?'user':'environment';startCam()};
-$('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.onload=()=>{proc(im,im.width,im.height);URL.revokeObjectURL(im.src)};im.onerror=()=>{URL.revokeObjectURL(im.src);msg('Не удалось открыть фото')};im.src=URL.createObjectURL(f)};
-$('#ph').onclick=()=>camOpen('Фото места КОДа',360,d=>{ph=d;$('#phs').textContent='Фото прикреплено'});
+const pickFile=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.onload=()=>{proc(im,im.width,im.height);URL.revokeObjectURL(im.src)};im.onerror=()=>{URL.revokeObjectURL(im.src);msg('Не удалось открыть фото')};im.src=URL.createObjectURL(f)};
+$('#fi').onchange=pickFile;$('#fg').onchange=pickFile;
+$('#ph').onclick=()=>camOpen('Фото места',360,d=>{ph=d;$('#phs').textContent='Фото прикреплено';saveDraft()});
 const DI={},di=d=>d.img||DI[d.id]||'';
 const idb=(m,f)=>new Promise(r=>{try{const q=indexedDB.open('kod-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onerror=q.onblocked=()=>r(null);q.onsuccess=()=>{const c=q.result,t=c.transaction('i',m);let x;try{x=f(t.objectStore('i'))}catch(e){c.close();return r(null)}t.oncomplete=()=>{c.close();r(x&&x.result!==undefined?x.result:true)};t.onerror=t.onabort=()=>{c.close();r(null)}}}catch(e){r(null)}});
 function lb(id){const d=S.drums.find(x=>x.id===id),s=d&&di(d);if(!s)return;const i=$('#lbi');i.className='';i.src=s;$('#lbw').scrollTo(0,0);$('#lb').classList.remove('d')}
 $('#lbi').onclick=e=>e.target.classList.toggle('z');$('#lbx').onclick=()=>{$('#lb').classList.add('d');$('#lbi').removeAttribute('src')};
-let dq=null;function dd(id,b){if(dq!==id){dq=id;b.textContent='Нажмите ещё раз: удалить';setTimeout(()=>{if(dq===id){dq=null;b.textContent='Удалить'}},4000);return}dq=null;S.drums=S.drums.filter(x=>x.id!==id);delete DI[id];idb('readwrite',s=>s.delete(id));sv();R()}
-$('#dp').onclick=()=>camOpen('Паспорт барабана: текст должен читаться. Лучше снимать кнопкой «Снять камерой телефона»',2400,async d=>{const id=Date.now().toString(36),ok=await idb('readwrite',s=>s.put(d,id));DI[id]=d;S.drums.push({id:id,cab:S.cab,ts:Date.now(),img:ok?undefined:d});const sd=sv();R();lb(id);if(sd)msg(ok?'Паспорт барабана сохранён':'Паспорт сохранён в памяти страницы, места может не хватить')},.92);
-$('#b1').onclick=()=>$('#ad').click();$('#b2').onclick=()=>$('#dp').click();
+$('#b1').onclick=()=>{if(gstop||current===0)$('#ad').click();else tab(0)};$('#b2').onclick=()=>$('#dc').click();
 let ne=2;const E=(p,i)=>$('#'+p+i),ok4=v=>/^\d{4}$/.test(v),slack=(a,b)=>Math.abs(+b-+a);
-function mkEnds(){$('#en').innerHTML=[1,2,3].map(i=>'<div id="er'+i+'"'+(i>2?' class="d"':'')+'><label>Конец '+i+'</label><input type="text" id="ec'+i+'" placeholder="Кабель / направление (необязательно)"><div class="r" style="margin-top:6px"><input type="text" id="ea'+i+'" placeholder="Метка у входа" inputmode="numeric" maxlength="4"><input type="text" id="eb'+i+'" placeholder="Метка на конце" inputmode="numeric" maxlength="4"></div><div class="m" id="ez'+i+'"></div></div>').join('')}
-$('#en').oninput=e=>{const t=e.target;if(/^e[ab]\d$/.test(t.id))t.value=t.value.replace(/\D/g,'');if(/^e[acb]\d$/.test(t.id)){const i=t.id.slice(2),a=E('ea',i).value,b=E('eb',i).value;E('ez',i).textContent=ok4(a)&&ok4(b)?'Запас в КОДе: '+slack(a,b)+' м':''}};
-$('#e3').onclick=()=>{ne=ne===2?3:2;$('#er3').classList.toggle('d',ne===2);$('#e3').textContent=ne===2?'+ третий конец':'− убрать третий конец'};
-function readEnds(){const o=[];for(let i=1;i<=ne;i++){const a=E('ea',i).value,b=E('eb',i).value;
+function mkEnds(){$('#en').innerHTML=[1,2,3,4,5].map(i=>'<div id="er'+i+'"'+(i>2?' class="d"':'')+'><label>Конец '+i+'</label><input type="text" id="ec'+i+'" placeholder="Кабель / направление (необязательно)"><div class="r" style="margin-top:6px"><input type="text" id="ea'+i+'" placeholder="Метка у входа" inputmode="numeric" maxlength="4"><input type="text" id="eb'+i+'" placeholder="Метка на конце" inputmode="numeric" maxlength="4"></div><div class="m" id="ez'+i+'"></div></div>').join('')}
+$('#en').oninput=e=>{const t=e.target;if(/^e[ab]\d$/.test(t.id))t.value=t.value.replace(/\D/g,'');if(/^e[acb]\d$/.test(t.id)){const i=t.id.slice(2),a=E('ea',i).value,b=E('eb',i).value;E('ez',i).textContent=ok4(a)&&ok4(b)?'Запас в КОДе: '+slack(a,b)+' м':''}saveDraft()};
+function setNe(n){ne=Math.max(2,Math.min(5,n));[3,4,5].forEach(i=>$('#er'+i).classList.toggle('d',i>ne));$('#e3').disabled=ne>=5;$('#e4').disabled=ne<=2}
+const saveDraft=()=>{S.dr={ne:ne,pn:$('#pn').value,e:[1,2,3,4,5].map(i=>[E('ec',i).value,E('ea',i).value,E('eb',i).value]),ph:ph};svd()};
+$('#pn').oninput=saveDraft;
+$('#e3').onclick=()=>{setNe(ne+1);saveDraft()};$('#e4').onclick=()=>{setNe(ne-1);saveDraft()};
+function readEnds(named){const o=[];for(let i=1;i<=ne;i++){const a=E('ea',i).value,b=E('eb',i).value,c=E('ec',i).value.trim();if(!a&&!b&&!c)continue;
  if(!ok4(a)||!ok4(b)){msg('Конец '+i+': введите обе метки, по 4 цифры');E('ea',i).scrollIntoView({block:'center'});return null}
- const c=E('ec',i).value.trim()||S.cab.trim();
- o.push({c:c,a:a,b:b,z:slack(a,b)})}return o}
-function clrEnds(){for(let i=1;i<=3;i++){['ec','ea','eb'].forEach(p=>E(p,i).value='');E('ez',i).textContent=''}}
-const endsHtml=k=>!k.ends?'':k.ends.map((e,i)=>'<div class="m">Конец '+(i+1)+(e.c?', каб. '+esc(e.c):'')+': '+e.a+' → '+e.b+' (запас '+e.z+' м)</div>').join('')+'<div class="m"><b>Запас в КОДе: '+k.ends.reduce((s,e)=>s+e.z,0)+' м</b></div>';
+ o.push({c:c||S.cab.trim(),a:a,b:b,z:slack(a,b)})}if(!named&&!o.length){msg('Укажите метки хотя бы одного конца');return null}return o}
+function clrEnds(){for(let i=1;i<=5;i++){['ec','ea','eb'].forEach(p=>E(p,i).value='');E('ez',i).textContent=''}}
+const endsHtml=k=>!k.ends||!k.ends.length?'':k.ends.map((e,i)=>'<div class="m">Конец '+(i+1)+(e.c?', каб. '+esc(e.c):'')+': '+e.a+' → '+e.b+' (запас '+e.z+' м)</div>').join('')+'<div class="m"><b>Запас в '+(k.name?'точке':'КОДе')+': '+k.ends.reduce((s,e)=>s+e.z,0)+' м</b></div>';
 mkEnds();
-
-$('#bs').onclick=()=>{if(S.t0&&!S.t1)return msg('Смена уже идёт');const nw=!!S.t1;if(nw)['actNo','len','mt','mf'].forEach(i=>{S[i]='';$('#'+i).value=''});S.t0=Date.now();S.t1=null;sv();R();if(nw)msg('Новая смена: поля акта очищены')};
-$('#be').onclick=()=>{if(!S.t0||S.t1)return msg('Смена не начата');S.t1=Date.now();sv();R()};
 $('#ba').onclick=()=>{S.auto=!S.auto;sv();R()};
 $('#nx').onchange=e=>{const v=parseInt(e.target.value);if(v>0){S.next=v;sv()}else e.target.value=S.next};
 let sq;const svd=()=>{clearTimeout(sq);sq=setTimeout(()=>sv(1),400)};addEventListener('pagehide',()=>sv(1));
-['obj','team','cab','town','actNo','len','mt','mf'].forEach(i=>$('#'+i).oninput=e=>{S[i]=e.target.value;svd();if(i==='town')$('#sc').innerHTML=schema()});
+const FL=['obj','team','cab','town','actNo','len','mt','mf','dAct','dFrom','dTo','pipe','kc','mk'];
+$('#mxa').oninput=e=>{const v=parseFloat(e.target.value);if(v>=1&&v<=50){S.lim=v;MAXACC=v;svd();R()}};
+FL.forEach(i=>$('#'+i).oninput=e=>{S[i]=e.target.value;svd();summary();if(i==='town')$('#sc').innerHTML=schema()});
 
+function numFor(k){if(S.auto){while(S.kods.some(x=>x.num===S.next))S.next++;k.num=S.next++}else k.tmp='Т-'+String(S.tmp++).padStart(3,'0')}
 let gstop=null;$('#ad').onclick=async()=>{if(gstop){gstop();return}
- if(!S.t0||S.t1){msg('Сначала начните смену');return}
- const en=readEnds();if(!en)return;const nv=parseInt($('#nx').value);if(nv>0)S.next=nv;
- const b=$('#ad');msg('Определяю координаты…');
- try{b._t=b.textContent;b.textContent='Ищу GPS…';let g=await gps(60000,x=>{b.textContent='GPS ±'+x.acc+' м, нужно ≤ '+MAXACC+' · нажмите, чтобы остановить'});
- const k={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:null,tmp:null,lat:g&&g.acc<=MAXACC?g.lat:null,lon:g&&g.acc<=MAXACC?g.lon:null,acc:g?g.acc:null,man:false,ts:Date.now(),ph:ph,team:S.team,hist:[],ends:en};
- if(S.auto){while(S.kods.some(x=>x.num===S.next))S.next++;k.num=S.next++}else k.tmp='Т-'+String(S.tmp++).padStart(3,'0');
- S.kods.push(k);clrEnds();ph=null;$('#phs').textContent='';const sd=sv();R();
- if(sd)msg(g&&g.acc<=MAXACC?'КОД сохранён, координаты ±'+g.acc+' м':'КОД сохранён БЕЗ координат. '+(g?'Лучшая точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м.':'GPS недоступен.')+' Выйдите на открытое место и нажмите «Уточнить координаты»')}finally{if(b._t)b.textContent=b._t}};
-async function regps(id,b){const k=S.kods.find(x=>x.id===id);if(!k)return;b.disabled=true;msg('Определяю координаты…');try{const g=await gps(30000,x=>msg('Ищу точные координаты… сейчас ±'+x.acc+' м (нужно ≤ '+MAXACC+' м)'));if(!g)return msg('GPS недоступен. Проверьте разрешение на геолокацию');if(g.acc<=MAXACC){k.lat=g.lat;k.lon=g.lon;k.acc=g.acc;sv();R();msg('Координаты сохранены: ±'+g.acc+' м')}else{if(k.lat!=null||k.acc==null||g.acc<k.acc){k.acc=g.acc;k.lat=null;k.lon=null;sv();R()}msg('Точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м. Выйдите на открытое место и повторите')}}finally{b.disabled=false}}
+ const pv=$('#pn').value.trim().slice(0,60),pnm=pv.toUpperCase()==='КОД'?'':pv;
+ const en=readEnds(!!pnm);if(!en)return;const nv=parseInt($('#nx').value);if(nv>0)S.next=nv;
+ const k={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:null,tmp:null,lat:null,lon:null,acc:null,man:false,ts:Date.now(),ph:ph,team:S.team,name:pnm,hist:[],ends:en};
+ if(!pnm)numFor(k);
+ S.kods.push(k);clrEnds();ph=null;S.dr=null;$('#pn').value='';$('#phs').textContent='';WAIT=k.id;sv();R();
+ const b=$('#ad');b.textContent='Ищу GPS…';$('#b1').textContent='Стоп GPS';msg('Точка записана. Определяю координаты…');
+ try{const g=await gps(60000,x=>{b.textContent='GPS ±'+x.acc+' м, нужно ≤ '+MAXACC+' · нажмите, чтобы остановить'},f=>gstop=f);
+  const ok=setFix(k,g);WAIT=null;sv();R();
+  if(await queued)msg(ok?'Координаты записаны: ±'+k.acc+' м':'Точка сохранена БЕЗ координат. '+(g?'Лучшая точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м.':'GPS недоступен.')+' Выйдите на открытое место и нажмите «Уточнить координаты»')}
+ finally{gstop=null;WAIT=null;b.textContent='Добавить точку';$('#b1').textContent='+ Точка'}};
+async function regps(id,b){const k=S.kods.find(x=>x.id===id);if(!k)return;b.disabled=true;msg('Определяю координаты…');try{const g=await gps(30000,x=>msg('Ищу точные координаты… сейчас ±'+x.acc+' м (нужно ≤ '+MAXACC+' м)'));if(!g)return msg('GPS недоступен. Проверьте разрешение на геолокацию');const ok=setFix(k,g);sv();R();msg(ok?'Координаты сохранены: ±'+g.acc+' м':'Точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м. Прежние данные сохранены, повторите на открытом месте')}finally{b.disabled=false}}
 
+let EDIT=null,EN=2,DQ=null;
+let EV={};const evv=(id,d)=>id in EV?EV[id]:d;$('#kl').oninput=e=>{const t=e.target;if(EDIT&&/^x/.test(t.id))EV[t.id]=t.value};
+function editHtml(k){let h='<div class="m" style="margin-top:6px"><b>Исправление КОДа</b></div><label>Название точки (пусто = КОД)</label><input type="text" id="xp" list="pnl" value="'+esc(evv('xp',k.name||''))+'"><label>Номер КОДа (если без названия)</label><input type="number" id="xn" min="1" value="'+esc(evv('xn',k.num!=null?k.num:''))+'">';
+ for(let i=0;i<EN;i++){const e=(k.ends||[])[i]||{c:'',a:'',b:''};h+='<div style="margin-top:8px"><div class="m">Конец '+(i+1)+'</div><input type="text" id="xc'+i+'" placeholder="Кабель / направление" value="'+esc(evv('xc'+i,e.c||''))+'"><div class="r" style="margin-top:6px"><input type="text" id="xa'+i+'" placeholder="Метка у входа" inputmode="numeric" maxlength="4" value="'+esc(evv('xa'+i,e.a||''))+'"><input type="text" id="xb'+i+'" placeholder="Метка на конце" inputmode="numeric" maxlength="4" value="'+esc(evv('xb'+i,e.b||''))+'"></div></div>'}return h}
+const actHtml=k=>EDIT===k.id?'<div class="r" style="margin-top:8px"><button class="b" onclick="saveEdit(\''+k.id+'\')">Сохранить</button><button class="s" onclick="edc()">Отмена</button></div>':'<div class="r" style="margin-top:8px"><button class="s" onclick="ed(\''+k.id+'\')">✏️ Исправить</button><button class="s" onclick="dk(\''+k.id+'\',this)">Удалить</button></div>';
+function ed(id){const k=S.kods.find(x=>x.id===id);if(!k)return;EDIT=id;EV={};EN=Math.min(5,Math.max(2,(k.ends||[]).length+1));R()}
+function edc(){EDIT=null;EV={};R()}
+function saveEdit(id){const k=S.kods.find(x=>x.id===id);if(!k)return;const o=[];
+ for(let i=0;i<EN;i++){const c=$('#xc'+i).value.trim(),a=$('#xa'+i).value.trim(),b=$('#xb'+i).value.trim();if(!c&&!a&&!b)continue;if(!ok4(a)||!ok4(b))return msg('Конец '+(i+1)+': введите обе метки, по 4 цифры');o.push({c:c,a:a,b:b,z:slack(a,b)})}
+ const pv=$('#xp').value.trim().slice(0,60),pn=pv.toUpperCase()==='КОД'?'':pv,nv=$('#xn').value.trim();let num=k.num;if(!pn&&nv!==''){const v=parseInt(nv);if(!(v>0))return msg('Номер должен быть числом больше 0');if(S.kods.some(x=>x.id!==id&&x.num===v))return msg('Номер '+v+' уже занят другим КОДом');num=v}
+ if(num!==k.num){k.hist.push({ts:Date.now(),f:'номер',o:k.num!=null?String(k.num):String(k.tmp),n:String(num),u:S.team});k.num=num}
+ if(!pn&&!o.length)return msg('Укажите метки конца');if(S.segments.some(s=>[s.start,s.end].some(v=>v.startsWith(id+':')))&&o.length!==k.ends.length)return msg('Сначала удалите связи этой точки'); k.name=pn;if(!pn&&k.num==null&&k.tmp==null)numFor(k);k.ends=o;EDIT=null;EV={};const sd=sv();R();if(sd)msg('Точка исправлена')}
+
+function dk(id){removeItem('kods',id)}
 function asg(id){const k=S.kods.find(x=>x.id===id),v=parseInt($('#a'+id).value);
  if(!(v>0))return msg('Введите номер');
  if(S.kods.some(x=>x.num===v))return msg('Номер '+v+' уже занят в этом объекте');
  k.hist.push({ts:Date.now(),f:'номер',o:k.tmp,n:v,u:S.team});k.num=v;sv();R()}
 
 
-function schema(L,nt){const p=(L||S.kods).filter(okc),town=S.town&&!nt?'<div class="m" style="text-align:center;margin-bottom:6px">Населённый пункт: <b>'+esc(S.town)+'</b></div>':'';
- if(p.length<2)return town+'<p class="m">Схема появится, когда будет 2 КОДа с координатами</p>';
- const la=p.reduce((a,k)=>a+k.lat,0)/p.length,cx=Math.cos(la*Math.PI/180),xs=p.map(k=>k.lon*cx),ys=p.map(k=>-k.lat),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(Math.max(...xs)-x0,1e-9),h=Math.max(Math.max(...ys)-y0,1e-9),s=Math.min(250/w,140/h),X=i=>(20+(xs[i]-x0)*s).toFixed(1),Y=i=>(20+(ys[i]-y0)*s).toFixed(1);
- return town+'<svg viewBox="0 0 300 180" width="100%" style="max-height:220px"><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+p.map((k,i)=>X(i)+','+Y(i)).join(' ')+'"/>'+p.map((k,i)=>'<rect x="'+(+X(i)-5)+'" y="'+(+Y(i)-5)+'" width="10" height="10" fill="red"/><text x="'+(+X(i)+8)+'" y="'+(+Y(i)-6)+'" font-size="11" fill="currentColor">'+esc(k.num!=null?k.num:k.tmp)+'</text>').join('')+'</svg>'}
-
-function R(){
- $('#n1').textContent=cur().length;$('#bks').textContent=S.lbk?'Последняя копия: '+fd(S.lbk)+(S.kods.some(k=>k.ts>S.lbk)||S.drums.some(d=>d.ts>S.lbk)?' · после неё добавлены новые данные':''):(S.kods.length?'Копия ещё не сохранялась':'');
- $('#st').textContent=!S.t0?'Смена не начата':S.t1?'Смена завершена: '+fd(S.t1):'Смена идёт с '+fd(S.t0);
+function R(){DQ=null;dq=null;
+ $('#kc').placeholder='авто: '+cur().filter(k=>!k.name).length;$('#ma').textContent=MAXACC;$('#pnl').innerHTML=[...new Set(['ККС колодец','Школа','Акимат'].concat(S.kods.map(k=>k.name).filter(Boolean)))].map(n=>'<option value="'+esc(n)+'">').join('');$('#bks').textContent=S.lbk?'Последняя копия: '+fd(S.lbk)+(S.kods.some(k=>k.ts>S.lbk)||S.drums.some(d=>d.ts>S.lbk)?' · после неё добавлены новые данные':''):(S.kods.length?'Копия ещё не сохранялась':'');
  $('#ba').textContent='Авто: '+(S.auto?'вкл':'выкл');$('#nx').value=S.next;
- $('#kl').innerHTML=S.kods.length?S.kods.slice().reverse().map(k=>'<div class="i"><div>'+qr(k)+'</div><div><b>'+esc(nm(k))+'</b> <span class="m">'+fd(k.ts)+'</span><div class="m">'+(ll(k)?ll(k)+' (±'+k.acc+' м)':'<span class="t">'+noc(k)+'</span>')+'</div>'+endsHtml(k)+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'')+(k.num==null?'<div class="r" style="margin-top:6px"><input type="number" id="a'+k.id+'" placeholder="Присвоить №"><button class="s" onclick="asg(\''+k.id+'\')">Присвоить</button></div>':'')+(!okc(k)?'<button class="s" style="margin-top:6px" onclick="regps(\''+k.id+'\',this)">Уточнить координаты</button>':'')+'</div></div>').join(''):'<p class="m">Пока нет КОДов</p>';
+ $('#kl').innerHTML=S.kods.length?S.kods.slice().reverse().map(k=>'<div class="i"><div>'+(EDIT===k.id?'':qr(k))+'</div><div><b>'+esc(nm(k))+'</b> <span class="m">'+fd(k.ts)+'</span><div class="m">'+(ll(k)?ll(k)+' (±'+k.acc+' м)':'<span class="t">'+noc(k)+'</span>')+'</div>'+(EDIT===k.id?editHtml(k):endsHtml(k))+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'')+(k.num==null&&!k.name?'<div class="r" style="margin-top:6px"><input type="number" id="a'+k.id+'" placeholder="Присвоить №"><button class="s" onclick="asg(\''+k.id+'\')">Присвоить</button></div>':'')+(!okc(k)?'<button class="s" style="margin-top:6px" onclick="regps(\''+k.id+'\',this)">Уточнить координаты</button>':'')+actHtml(k)+'</div></div>').join(''):'<p class="m">Пока нет точек</p>';
  $('#sc').innerHTML=schema();
- $('#dl').innerHTML=S.drums.map(d=>'<div class="m" style="margin-top:8px">Паспорт барабана'+(d.cab?', кабель '+esc(d.cab):'')+', '+fd(d.ts)+'</div>'+(di(d)?'<img class="dp" alt="" onclick="lb(\''+d.id+'\')" src="'+di(d)+'"><div class="m">Нажмите на фото, чтобы увеличить</div>':'<div class="m">Загрузка фото…</div>')+'<button class="s" style="margin-top:6px" onclick="dd(\''+d.id+'\',this)">Удалить</button>').join('')}
+draw()}
 
 function bd(){
  const kr=cur().map(k=>'<tr><td>'+esc(nm(k))+(k.hist.length?'<br><span class="m">был '+esc(k.hist[0].o)+'</span>':'')+'</td><td>'+fd(k.ts)+'</td><td>'+(ll(k)?ll(k)+'<br><span class="m">GPS, ±'+k.acc+' м</span>':'<span style="color:#b45309">'+noc(k)+'</span>')+'</td><td>'+endsHtml(k)+'</td><td>'+qr(k)+'</td><td>'+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'—')+'</td></tr>').join('');
  $('#doc').innerHTML='<div class="c"><button class="s np" onclick="bk()">← Назад</button><h1>Акт регистрации КОДов и задувки № '+((S.actNo||'').trim()?'<u>'+esc(S.actNo.trim())+'</u>':'______')+'</h1>'
- +'<p>Производитель работ: <b>ТОО «DVX GROUP»</b><br>Объект: <b>'+esc(S.obj||'—')+'</b><br>Населённый пункт: <b>'+esc(S.town||'—')+'</b><br>Бригада: <b>'+esc(S.team||'—')+'</b><br>Смена: '+fd(S.t0)+' — '+(S.t1?fd(S.t1):'не завершена, данные неполные')+'<br>Сформирован: '+fd(Date.now())+'</p>'+(cur().some(k=>!okc(k))?'<p style="color:#b45309"><b>Внимание:</b> у '+cur().filter(k=>!okc(k)).length+' КОД(ов) нет координат с точностью не хуже ±'+MAXACC+' м. QR для них не выводится.</p>':'')
- +'<h2>Длина трассы в трубе</h2><div class="tw"><table><tr><th>Длина в трубе, м</th></tr><tr><td style="height:2.4em">'+esc(S.len||'')+'</td></tr></table></div>'
- +'<h2>КОДы ('+cur().length+')</h2><div class="tw"><table><tr><th>КОД</th><th>Время</th><th>Координаты</th><th>Концы кабеля</th><th>QR</th><th>Фото</th></tr>'+(kr||'<tr><td colspan="6">нет</td></tr>')+'</table></div>'
- +'<h2>Использовано</h2><div class="tw"><table><tr><th>Наименование</th><th>Количество</th></tr><tr><td>Микротрубочный пакет 2×, м</td><td style="height:2.4em">'+esc(S.mt||'')+'</td></tr><tr><td>Прямой соединитель (муфта), шт.</td><td style="height:2.4em">'+esc(S.mf||'')+'</td></tr></table></div>'
- +'<h2>Паспорта барабанов ('+curD().length+')</h2>'+(curD().map(d=>'<p class="m">Кабель '+esc(d.cab||'—')+', '+fd(d.ts)+'</p><img class="dp dw" alt="" src="'+di(d)+'">').join('')||'<p class="m">нет</p>')+'<h2>Схема трассы</h2>'+schema(cur(),1)
- +'<p class="m">QR-код каждого КОДа содержит ссылку на точку на карте: наведите камеру телефона, и откроется место. Запас в КОДе — разница между меткой у входа и меткой на конце кабеля.</p>'
+ +'<p>Производитель работ: <b>ТОО «DVX GROUP»</b><br>Объект: <b>'+esc(S.obj||'—')+'</b><br>Населённый пункт: <b>'+esc(S.town||'—')+'</b><br>Бригада: <b>'+esc(S.team||'—')+'</b>'+(S.pipe?'<br>Труба: <b>'+esc(S.pipe)+'</b>':'')+'<br>Дата акта: <b>'+(fdate(S.dAct)||'____.____.________')+'</b><br>Сроки производства работ: с <b>'+(fdate(S.dFrom)||'____.____.________')+'</b> по <b>'+(fdate(S.dTo)||'____.____.________')+'</b></p>'+(cur().some(k=>!okc(k))?'<p style="color:#b45309"><b>Внимание:</b> у '+cur().filter(k=>!okc(k)).length+' точек нет координат с точностью не хуже ±'+MAXACC+' м. QR для них не выводится.</p>':'')
+ +'<h2>Длина трассы в трубе'+(S.pipe?' ('+esc(S.pipe)+')':'')+'</h2><div class="tw"><table><tr><th>Длина в трубе, м</th></tr><tr><td style="height:2.4em">'+esc(S.len||total()||'')+'</td></tr></table></div>'
+ +'<h2>Точки ('+cur().length+')</h2><div class="tw"><table><tr><th>Точка</th><th>Время</th><th>Координаты</th><th>Концы кабеля</th><th>QR</th><th>Фото</th></tr>'+(kr||'<tr><td colspan="6">нет</td></tr>')+'</table></div>'
+ +'<h2>Использовано</h2><div class="tw"><table><tr><th>Наименование</th><th>Количество</th></tr><tr><td>КОД, шт.</td><td style="height:2.4em">'+esc(S.kc||String(cur().filter(k=>!k.name).length))+'</td></tr><tr><td>Маркеры, шт.</td><td style="height:2.4em">'+esc(S.mk||'')+'</td></tr><tr><td>Труба, м</td><td style="height:2.4em">'+esc(S.mt||'')+'</td></tr><tr><td>Прямой соединитель (муфта), шт.</td><td style="height:2.4em">'+esc(S.mf||'')+'</td></tr></table></div>'
++report()
+ +'<h2>Паспорта барабанов ('+curD().length+')</h2>'+(curD().map(d=>'<div class="nb"><p class="m">Кабель '+esc(d.cab||'—')+', '+fd(d.ts)+'</p><img class="dp dw" alt="" src="'+di(d)+'"></div>').join('')||'<p class="m">нет</p>')+'<div class="nb"><h2>Схема трассы</h2>'+schema(cur(),1)+'</div>'
+ +'<p class="m">QR-код содержит координаты точки. Запас в КОДе — разница между меткой у входа и меткой на конце кабеля.</p>'
  +'<button class="np" onclick="window.print()" style="margin-top:12px">🖨 Печать / сохранить как PDF</button><p class="m np">В окне печати выберите «Сохранить как PDF».</p></div>';
  }
-$('#dc').onclick=()=>{bd();if(!window.qrcode&&S.kods.some(okc))msg('QR-коды ещё не загрузились (нужна связь): появятся в акте, как только загрузятся');$('#app').classList.add('d');$('#bar').classList.add('d');$('#doc').classList.remove('d');scrollTo(0,0)};
-function bk(){$('#doc').classList.add('d');$('#app').classList.remove('d');$('#bar').classList.remove('d')}
 
-function qrReady(){R();if(!$('#doc').classList.contains('d'))bd()}
-function fill(){['obj','team','cab','town','actNo','len','mt','mf'].forEach(i=>$('#'+i).value=S[i]||'');R()}
-/* --- резервная копия --- */
+$('#dc').onclick=()=>{const w=checks();if(w.length&&!confirm(w.join('\n')+'\nСформировать акт с замечаниями?'))return;bd();sv();$('#app').classList.add('d');$('#bar').classList.add('d');$('#doc').classList.remove('d');scrollTo(0,0)};
+function bk(){$('#doc').classList.add('d');$('#app').classList.remove('d');$('#bar').classList.remove('d')}
+function fill(){MAXACC=Math.max(1,Math.min(50,+S.lim||5));$('#mxa').value=MAXACC;FL.forEach(i=>$('#'+i).value=S[i]||'');R()}
 const nn=v=>typeof v==='number'&&isFinite(v)?v:null,ss=v=>v==null?'':String(v).slice(0,200),idok=v=>typeof v==='string'&&/^[a-z0-9]{1,40}$/i.test(v),imok=v=>typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
-const cleanK=k=>{if(!k||!idok(k.id)||nn(k.ts)==null)return null;return{id:k.id,num:nn(k.num),tmp:k.tmp==null?null:ss(k.tmp),lat:nn(k.lat),lon:nn(k.lon),acc:nn(k.acc),man:!!k.man,ts:k.ts,ph:imok(k.ph)?k.ph:null,team:ss(k.team),hist:(Array.isArray(k.hist)?k.hist:[]).slice(0,50).map(h=>({ts:nn(h&&h.ts)||0,f:ss(h&&h.f),o:ss(h&&h.o),n:ss(h&&h.n),u:ss(h&&h.u)})),ends:(Array.isArray(k.ends)?k.ends:[]).slice(0,3).filter(e=>e&&/^\d{4}$/.test(e.a)&&/^\d{4}$/.test(e.b)).map(e=>({c:ss(e.c),a:e.a,b:e.b,z:nn(e.z)!=null?nn(e.z):Math.abs(+e.b-+e.a)}))}};
+const cleanK=k=>{if(!k||!idok(k.id)||nn(k.ts)==null)return null;return{id:k.id,num:nn(k.num),tmp:k.tmp==null?null:ss(k.tmp),name:ss(k.name),lat:nn(k.lat),lon:nn(k.lon),acc:nn(k.acc),man:!!k.man,ts:k.ts,ph:imok(k.ph)?k.ph:null,team:ss(k.team),hist:(Array.isArray(k.hist)?k.hist:[]).slice(0,50).map(h=>({ts:nn(h&&h.ts)||0,f:ss(h&&h.f),o:ss(h&&h.o),n:ss(h&&h.n),u:ss(h&&h.u)})),ends:(Array.isArray(k.ends)?k.ends:[]).slice(0,5).filter(e=>e&&/^\d{4}$/.test(e.a)&&/^\d{4}$/.test(e.b)).map(e=>({c:ss(e.c),a:e.a,b:e.b,z:nn(e.z)!=null?nn(e.z):Math.abs(+e.b-+e.a)}))}};
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
-$('#bkx').onclick=async()=>{
- const imgs={};S.drums.forEach(d=>{const v=di(d);if(v)imgs[d.id]=v});
- const json=JSON.stringify({app:'kod-proto',v:1,saved:Date.now(),S:{actNo:S.actNo,len:S.len,mt:S.mt,mf:S.mf,obj:S.obj,team:S.team,cab:S.cab,town:S.town,auto:S.auto,next:S.next,tmp:S.tmp,t0:S.t0,t1:S.t1},kods:S.kods,drums:S.drums.map(d=>({id:d.id,cab:d.cab,ts:d.ts})),imgs:imgs}),name='kod-backup-'+stamp()+'.json';
- let dl=null;try{dl=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
- try{
-  if(dl)await dl.save({filename:name,data:json});
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-  S.lbk=Date.now();sv(1);R();msg(dl?'Резервная копия сохранена':'Файл отправлен на скачивание')
- }catch(e){const c=e&&e.code;msg(c==='declined'?'Сохранение отменено':c==='host_unavailable'?'Здесь нельзя сохранять файлы: откройте страницу в браузере':'Не удалось сохранить копию'+(c?' ('+c+')':''))}};
-$('#bkl').onclick=()=>$('#bkf').click();
-$('#bkf').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
- try{
-  const d=JSON.parse(await f.text());
-  if(!d||d.app!=='kod-proto'||!Array.isArray(d.kods))return msg('Это не файл резервной копии этого инструмента');
-  const empty=!S.kods.length&&!S.drums.length&&!S.obj&&!S.t0,have=new Set(S.kods.map(k=>k.id)),haveD=new Set(S.drums.map(x=>x.id)),add=d.kods.map(cleanK).filter(k=>k&&!have.has(k.id)),imgs=d.imgs&&typeof d.imgs==='object'?d.imgs:{};let nd=0;
-  for(const x of(Array.isArray(d.drums)?d.drums:[])){if(!x||!idok(x.id)||haveD.has(x.id)||!imok(imgs[x.id]))continue;const im=imgs[x.id],ok=await idb('readwrite',q=>q.put(im,x.id));DI[x.id]=im;S.drums.push({id:x.id,cab:ss(x.cab),ts:nn(x.ts)||Date.now(),img:ok?undefined:im});nd++}
-  S.kods=S.kods.concat(add).sort((a,b)=>a.ts-b.ts);S.drums.sort((a,b)=>a.ts-b.ts);
-  const t=d.S||{};if(empty){S.actNo=ss(t.actNo);S.len=ss(t.len);S.mt=ss(t.mt);S.mf=ss(t.mf);S.obj=ss(t.obj);S.team=ss(t.team);S.cab=ss(t.cab);S.town=ss(t.town);S.auto=t.auto!==false;S.next=Math.max(1,parseInt(t.next)||1);S.tmp=Math.max(1,parseInt(t.tmp)||1);S.t0=nn(t.t0);S.t1=nn(t.t1)}
-  S.kods.forEach(k=>{if(k.num!=null&&k.num>=S.next)S.next=k.num+1});
-  const sd=sv();fill();const skip=d.kods.length-add.length;
-  msg('Загружено: КОДов '+add.length+', паспортов '+nd+(skip?'. Пропущено (уже есть или повреждены): '+skip:'')+(empty?'':'. Добавлено к текущим данным')+(sd?'':'. Внимание: не хватило места для сохранения'))
- }catch(err){msg('Не удалось прочитать файл копии')}};
-$('#rs').onclick=()=>{if(!rr){rr=1;$('#rs').textContent='Нажмите ещё раз: данные будут удалены';setTimeout(()=>{rr=0;$('#rs').textContent='Очистить данные'},4000);return}
- S=D();for(const x in DI)delete DI[x];idb('readwrite',s=>s.clear());sv();rr=0;ph=null;$('#phs').textContent='';$('#rs').textContent='Очистить данные';fill()};
-fill();
-Promise.all(S.drums.filter(d=>!d.img).map(async d=>{const v=await idb('readonly',s=>s.get(d.id));if(typeof v==='string')DI[d.id]=v})).then(()=>{R();if(!$('#doc').classList.contains('d'))bd()});
-</script>
-</body>
-</html>
+const labels={drums:'Барабан',segments:'Участок',days:'День работы',faults:'Дефект',runs:'Операция задувки',kods:'Точка'}
+const fields={
+ drums:'code Номер барабана|cab Марка кабеля|size Длина по паспорту, м|waste Обрезки, м|prior Израсходовано ранее, м',
+ segments:'start Откуда|end Куда|drum Барабан',
+ days:'date Дата|meters Задуто, м|count КОДы, шт.|markers Маркеры, шт.|reels Барабаны, шт.|people Работники, чел.|idle Простой, мин|note Причина простоя и примечания',
+ faults:'date Дата|type Вид дефекта|point Ближайшая точка|note Описание|status Состояние',
+ runs:'date Дата|segment Участок|pipeD Труба, мм|cableD Кабель, мм|temp Температура, °C|pressure Давление, бар|oil Смазка|liters Расход смазки, л|machines Машины, шт.|meters Пройдено, м|minutes Длительность, мин|note Причина остановки'}
+const spec=t=>fields[t].split('|').map(x=>[x.split(' ')[0],x.slice(x.indexOf(' ')+1)])
+const find=(t,id,a=S)=>a[t].find(x=>x.id===id),sum=(ar,fn)=>r2(ar.reduce((n,x)=>n+(Number(fn(x))||0),0))
+function endpoint(v,a=S){let [id,i]=String(v).split(':'),p=find('kods',id,a),e=p?.ends[i];return {p,e,title:p?nm(p)+' · '+(+i+1):'—'}}
+function calc(x,a=S){let l=endpoint(x.start,a),r=endpoint(x.end,a),m=l.e&&r.e?slack(l.e.a,r.e.a):0,z=(l.e?.z||0)+(r.e?.z||0);return {l,r,m,z,used:m+z,title:l.title+' → '+r.title}}
+const total=(a=S)=>sum(a.segments,x=>calc(x,a).m)
+function balance(d,a=S){let used=sum(a.segments.filter(x=>x.drum===d.id),x=>calc(x,a).used);return {used,left:d.size?r2(d.size-used-(+d.prior||0)-(+d.waste||0)):null}}
+function summary(){
+ if($('#archive').children?.length)$('#archive').querySelectorAll('.row').forEach((row,i)=>{if(acts[acts.length-1-i]===S)row.querySelector('b').textContent=(S.obj||'Без объекта')+' · № '+(S.actNo||'—')})
+
+ $('#title').textContent=(S.obj||'Новый объект')+' · Акт '+(S.actNo?'№ '+S.actNo:'без номера')
+ $('#metrics').innerHTML=[['Точки',S.kods.length],['В трубе, м',total()],['Дефекты',S.faults.filter(x=>x.status!=='Устранён').length]].map(([k,v])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')
+ $('#state').textContent=offline+' · На устройстве'
+ $('#len').placeholder='авто: '+total()
+ $('#issues').innerHTML=checks().map(x=>'<div class="t">• '+esc(x)+'</div>').join('')||'Замечаний нет'
+}
+function tab(i){current=i;$('#tabs').innerHTML=['Точки','Трасса','Журнал','Акты'].map((v,j)=>{E('tab',j).classList.toggle('d',i!==j);return '<button class="'+(i===j?'':'s')+'" onclick="tab('+j+')">'+v+'</button>'}).join('');$('#b1').textContent=gstop?'Стоп GPS':i===0?'+ Точка':'К точкам';draw();scrollTo(0,0)}
+function checks(){
+ const w=[],p=S.kods,n=p.filter(k=>!k.name).map(k=>k.num).sort((a,b)=>a-b)
+ if(!S.obj.trim()||!S.actNo.trim()||!S.dAct)w.push('Проверьте объект, номер и дату акта')
+ if(S.dFrom&&S.dTo&&S.dFrom>S.dTo)w.push('Начало работ позже окончания')
+ for(let d of S.drums){
+ const spans=S.segments.filter(x=>x.drum===d.id).map(x=>{let {l,r}=calc(x);return [+l.e.b,+r.e.b].sort((a,b)=>a-b)}).sort((a,b)=>a[0]-b[0])
+ if(spans.some((x,i)=>i&&x[0]<spans[i-1][1]))w.push(d.code+' — метры участков пересекаются. Проверьте расход.')
+ }
+ if(!p.length)w.push('Нет точек')
+ for(let [what,fn] of [['Нет точных координат',k=>!okc(k)],['Нет фото',k=>!k.ph],['Не указано направление',k=>k.ends.some(e=>!e.c)],['Не все концы связаны',k=>k.ends.some((e,i)=>!S.segments.some(x=>[x.start,x.end].includes(k.id+':'+i)))]]){let z=p.filter(fn);if(z.length)w.push(what+' ('+z.length+') — '+z.slice(0,4).map(nm).join(', ')+(z.length>4?'…':''))}
+ if(n.some((x,i)=>!x||i&&x!==n[i-1]+1))w.push('Есть временные номера, повторы или пропуски КОДов')
+ if(S.kc&&num(S.kc)!==n.length)w.push('Ручное число КОДов отличается от списка')
+ if(S.len&&num(S.len)!==total())w.push('Ручная длина отличается от суммы участков')
+ if(['len','mt','kc','mf','mk'].some(k=>S[k]&&!(num(S[k])>=0)))w.push('Проверьте числовые поля акта')
+ for(const d of S.drums){if(!d.size||!d.img)w.push(d.code+' — нет длины или фото паспорта');if(balance(d).left<0)w.push(d.code+' — расход больше длины барабана')}
+ for(const x of S.segments){let c=calc(x);if(!x.drum)w.push(c.title+' — не выбран барабан')
+ if(!c.m||Math.abs(c.l.e.b-c.r.e.b)!==c.used)w.push(c.title+' — проверьте метки и направление запасов')}
+ return w
+}
+const pick=(v,t)=>[v,t]
+function choices(t,k,id,a=S){
+ if(k==='start'||k==='end')return a.kods.flatMap(p=>p.ends.map((e,i)=>pick(p.id+':'+i,nm(p)+' · конец '+(i+1)+' · '+e.a+' '+e.c))).filter(([v])=>!a.segments.some(x=>x.id!==id&&[x.start,x.end].includes(v)))
+ if(k==='drum')return a.drums.map(d=>pick(d.id,d.code))
+ if(k==='point')return a.kods.map(p=>pick(p.id,nm(p)))
+ if(k==='segment')return a.segments.map(x=>pick(x.id,calc(x,a).title))
+ if(k==='type')return ['Повреждение трубы','Залом','Засор','Негерметичность','Нет соединения','Другое'].map(x=>[x,x])
+ if(k==='status')return ['Открыт','Устранён'].map(x=>[x,x])
+}
+const numeric='size waste prior meters count markers reels people idle pipeD cableD temp pressure liters machines minutes'.split(' ')
+function dialog(title,html,submit){
+ const f=$('#editForm'),d=$('#dlg')
+ f.innerHTML='<h2>'+title+'</h2>'+html+'<div class="t" id="err"></div><div class="r"><button type="button" class="s" onclick="document.querySelector(\'#dlg\').close()">Отмена</button><button>Сохранить</button></div>'
+ f.onsubmit=e=>{e.preventDefault();let error=submit(Object.fromEntries(new FormData(f)));if(error)$('#err').textContent=error;else d.close()};d.showModal();d.scrollTop=0
+}
+function formFor(t,id){
+ const x=structuredClone(find(t,id))||{id:uid(),ts:Date.now(),date:today(),cab:S.cab},isFault=t==='faults'
+ if(t==='segments'&&new Set(choices(t,'start',id).map(([v])=>v.split(':')[0])).size<2)return msg('Нужны две точки со свободными концами')
+ const html=spec(t).map(([k,l])=>{
+ let opts=choices(t,k,id),req=['code','date','start','end','status','type','meters'].includes(k)?' required':'',v=x[k]??''
+ return '<label>'+l+(req?' *':'')+'</label>'+(opts?'<select name="'+k+'"'+req+'>'+(!['status','type'].includes(k)?'<option value="">Выберите…</option>':'')+opts.map(([key,name])=>'<option value="'+esc(key)+'" '+(v===key?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select>':'<input type="'+(k==='date'?'date':'text')+'" '+(numeric.includes(k)&&k!=='temp'?'inputmode="decimal"':'')+' name="'+k+'" maxlength="300" value="'+esc(v)+'"'+req+'>')
+ }).join('')
+ dialog(labels[t],html+(isFault||t==='drums'?'<label>'+(isFault?'Фото дефекта':'Паспорт барабана')+'</label><input type="file" id="attach" class="hid" accept="image/*"><button type="button" class="s" id="shoot">Камера или галерея</button><div id="photoInfo" class="m">'+(x.img?'Фото прикреплено':'')+'</div>':'')+(isFault?'<div id="loc" class="m"></div><button type="button" class="s" id="locate">Уточнить GPS</button>':''),o=>{
+ if(loading)return 'Подождите загрузки фото'
+ for(let k in o){o[k]=o[k].trim();if(numeric.includes(k)&&o[k]!==''){o[k]=num(o[k]);if(!Number.isFinite(o[k])||k!=='temp'&&o[k]<0||['machines','people','markers','count','reels'].includes(k)&&!Number.isInteger(o[k]))return 'Проверьте поле «'+spec(t).find(r=>r[0]===k)[1]+'»'}}
+ if(t==='runs'&&o.minutes!==''&&o.minutes<=0)return 'Время должно быть больше нуля';if(t==='days'&&o.idle>1440)return 'В сутках 1440 минут';if(t==='drums'&&(!o.code||S.drums.some(d=>d.id!==id&&nk(d.code)===nk(o.code))))return 'Укажите уникальный номер барабана'
+ if(t==='segments'&&endpoint(o.start).p===endpoint(o.end).p)return 'Выберите разные точки'
+ if(t==='days'&&S.days.some(d=>d.date===o.date&&d.id!==id))return 'Этот день уже есть в журнале. Исправьте запись.'
+ Object.assign(x,o,{img});if(!id)S[t].push(x);else S[t][S[t].findIndex(y=>y.id===id)]=x;sv();R()
+ if(isFault&&x.lat==null)gpsFault(x)
+ })
+ let img=x.img,loading=false
+ if($('#shoot'))$('#shoot').onclick=()=>{
+ $('#dlg').close();reopen=true
+ camOpen(isFault?'Фото дефекта':'Паспорт барабана',isFault?960:2400,data=>{img=data;$('#photoInfo').textContent='Фото прикреплено'},isFault?.76:.92)
+ }
+ if(isFault){$('#loc').textContent=ll(x)||'GPS будет запрошен при сохранении';$('#locate').onclick=()=>gpsFault(x,$('#loc'))}
+}
+async function gpsFault(x,node){const a=S;if(node)node.textContent='Поиск GPS…';let g=await gps(20000);if(a!==S)return;setFix(x,g);if(node)node.textContent=ll(x)||'Нет точного GPS';if(S.faults.includes(x)){sv();R()}}
+function removeItem(t,id){
+ const x=find(t,id)
+ if(t==='kods'&&(S.segments.some(y=>[y.start,y.end].some(v=>v.split(':')[0]===id))||S.faults.some(y=>y.point===id))||t==='segments'&&S.runs.some(y=>y.segment===id)||t==='drums'&&S.segments.some(y=>y.drum===id))return msg('Запись используется. Сначала измените связанные записи.')
+ if(!confirm('Переместить в корзину?'))return
+ S.trash.unshift({t,x});S[t]=S[t].filter(y=>y!==x);EDIT=null;sv();R()
+}
+function restore(i){
+ const {t,x}=S.trash[i]
+ if(t==='kods'&&x.num&&S.kods.some(p=>p.num===x.num)||t==='days'&&S.days.some(d=>d.date===x.date)||t==='drums'&&S.drums.some(d=>nk(d.code)===nk(x.code)))return msg('Этот номер или дата уже заняты')
+ for(let k of ['start','end','drum','point','segment'])if(x[k]&&!choices(t,k,x.id).some(([v])=>v===x[k]))return msg('Сначала восстановите связанные записи или освободите конец')
+ S[t].push(x);S.trash.splice(i,1);sv();R()
+}
+function schema(){
+ if(!S.kods.length)return '<div class="m">Добавьте точки и свяжите их участками.</div>'
+ let seen=new Set(),edges=new Set()
+ function tree(p,depth=0){
+ if(seen.has(p.id))return '↪ '+esc(nm(p))
+ seen.add(p.id)
+ let s='<b>'+esc(nm(p))+'</b>'+S.faults.filter(x=>x.point===p.id).map(x=>'<span style="color:'+(x.status==='Устранён'?'#189764':'#de552f')+'"> ● '+esc(x.type)+'</span>').join('')
+ for(let x of S.segments){if(edges.has(x.id))continue;let {l,r,m}=calc(x);if(l.p!==p&&r.p!==p)continue;edges.add(x.id)
+ s+='<div class="branch"'+(depth>4?' style="margin:0;padding-left:3px"':'')+'><small>'+m+' м · '+esc(find('drums',x.drum)?.code||'без барабана')+'</small><br>'+tree(l.p===p?r.p:l.p,depth+1)+'</div>'}
+ return s}
+ return '<div class="m">Схема связей без масштаба · '+total()+' м</div>'+S.kods.map(p=>seen.has(p.id)?'':'<div class="row">'+tree(p)+'</div>').join('')
+}
+function values(t,x,a=S){
+ const v=spec(t).map(([k])=>{if(k==='start'||k==='end')return endpoint(x[k],a).title
+ if(k==='segment')return x[k]?calc(find('segments',x[k],a),a).title:''
+ return choices(t,k,x.id,a)?.find(([v])=>v===x[k])?.[1]??x[k]??''})
+ if(t==='segments'){let c=calc(x,a);v.push(c.m,c.z,c.used)}
+ if(t==='drums'){let b=balance(x,a);v.push(b.used,b.left??'')}
+ if(t==='faults')v.push(ll(x)||'Нет точного GPS',fd(x.ts))
+ return v
+}
+function columns(t){return spec(t).map(r=>r[1]).concat(({segments:['В трубе, м','Запасы, м','Расход, м'],drums:['На участки, м','Остаток, м'],faults:['GPS','Регистрация']})[t]||[])}
+function report(){return Object.keys(fields).map(t=>!S[t].length?'':'<h2>'+({segments:'Участки',drums:'Расход по барабанам',days:'Журнал работ',runs:'Операции задувки',faults:'Дефекты'})[t]+'</h2>'+S[t].map(x=>'<div class="row">'+description(t,x)+(t==='faults'&&x.img?'<br><img class="p" src="'+x.img+'">':'')+'</div>').join('')).join('')}
+function description(t,x){return values(t,x).map((v,i)=>v===''?'':esc(columns(t)[i])+' — <b>'+esc(v)+'</b>').filter(Boolean).join(' · ')}
+function monthRows(){return acts.flatMap(a=>a.days.filter(d=>d.date.startsWith($('#period').value)).map(d=>[a,d]))}
+function month(){
+ let rows=monthRows(),runs=acts.flatMap(a=>a.runs.filter(d=>d.date.startsWith($('#period').value))),timed=runs.filter(x=>x.minutes>0)
+ $('#month').innerHTML='<p>По журналу · '+rows.length+' записей</p>'+spec('days').slice(1,7).filter(([k])=>k!=='people').map(([k,v])=>v+' — <b>'+sum(rows,r=>r[1][k])+'</b>').join('<br>')+'<p>Операций — '+runs.length+' · '+sum(runs,x=>x.meters)+' м<br>Расход смазки — '+sum(runs,x=>x.liters)+' л'+(timed.length?'<br>Средняя скорость — '+r2(sum(timed,x=>x.meters)/sum(timed,x=>x.minutes))+' м/мин':'')+'</p><div class="m">Журнал и операции показаны отдельно, чтобы избежать двойного подсчёта.</div>'
+}
+$('#period').onchange=month
+function draw(){
+ summary();month()
+ for(let t of Object.keys(fields)){
+ $(t==='drums'?'#dl':'#'+t).innerHTML=S[t].slice().reverse().map(x=>`<div class="row">${description(t,x)}${x.img?'<br><img class="dp" onclick="showImage(this)" src="'+x.img+'">':''}<div class="r"><button class="s" onclick="formFor('${t}','${x.id}')">Исправить</button><button class="s" onclick="removeItem('${t}','${x.id}')">В корзину</button></div></div>`).join('')
+ }
+ $('#archive').innerHTML=acts.slice().reverse().map(a=>`<div class="row"><b>${esc(a.obj||'Без объекта')} · № ${esc(a.actNo||'—')}</b><div class="m">${fdate(a.dAct)} · ${a.kods.length} точек · ${total(a)} м</div>${S===a?'Открыт':`<button class="s" onclick="switchAct('${a.id}')">Продолжить</button>`}</div>`).join('')
+ $('#trash').innerHTML=S.trash.map(({t,x},i)=>`<button class="s compact" onclick="restore(${i})">Восстановить · ${labels[t]} · ${esc(x.date||x.code||(t==='kods'?nm(x):fd(x.ts)))}</button>`).join('')||'Пусто'
+}
+function showImage(i){$('#lbi').src=i.src;$('#lbi').className='';$('#lb').classList.remove('d')}
+async function switchAct(id,add=[]){
+ if(gstop)return msg('Сначала остановите поиск GPS')
+ sv();if(!await queued)return
+ const prev=S;$('#app').inert=$('#bar').inert=true;acts.push(...add);S=acts.find(a=>a.id===id)
+ sv(1,add.length?add:[S]);const saved=await queued;$('#app').inert=$('#bar').inert=false;if(!saved){S=prev;acts=acts.filter(x=>!add.includes(x));return}
+ EDIT=null;EV={};restoreDraft();fill();tab(3)
+}
+function newAct(){
+ if(gstop)return msg('Остановите поиск GPS')
+ dialog('Новый акт','<label>Объект</label><input required name="obj" type="text" value="'+esc(S.obj)+'" list="objects"><datalist id="objects">'+[...new Set(acts.map(a=>a.obj))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><label>Номер акта</label><input required type="text" name="actNo"><label><input type="checkbox" name="cont" checked>Продолжить нумерацию КОДов объекта</label><div class="m">Текущий акт останется в архиве.</div>',o=>{
+ if(!o.obj.trim()||!o.actNo.trim())return 'Заполните номер и объект'
+ const list=acts.filter(a=>nk(a.obj)===nk(o.obj))
+ if(list.some(a=>nk(a.actNo)===nk(o.actNo)))return 'Такой акт уже существует'
+ let a={...blank(),obj:o.obj.trim(),actNo:o.actNo.trim(),team:S.team,cab:S.cab,pipe:S.pipe,lim:S.lim,town:list.at(-1)?.town||''}
+ if(o.cont)a.next=Math.max(1,...list.map(b=>b.next),...list.flatMap(b=>b.kods.map(k=>(k.num||0)+1)))
+ switchAct(a.id,[a])
+ })
+}
+function normalize(raw){
+ let a=blank()
+ for(let k of FL)a[k]=ss(raw[k])
+ a.auto=raw.auto!==false;a.next=Math.max(1,parseInt(raw.next)||1);a.tmp=Math.max(1,parseInt(raw.tmp)||1);a.lim=+raw.lim||5
+ if(Array.isArray(raw.dr?.e))a.dr={pn:ss(raw.dr.pn),ne:+raw.dr.ne||2,e:raw.dr.e.map(e=>e.map(ss)),ph:imok(raw.dr.ph)?raw.dr.ph:null}
+ const check=b=>{if(!b)throw Error('bad backup')}
+ const clean=(t,x)=>{
+ check(idok(x.id))
+ if(t==='kods'){let k=cleanK(x);check(k&&k.ends.length===(x.ends||[]).length);k.ends.forEach(e=>e.z=slack(e.a,e.b));return k}
+ check(Object.hasOwn(fields,t))
+ let y={id:x.id,ts:nn(x.ts)||Date.now(),img:imok(x.img)?x.img:null,lat:nn(x.lat),lon:nn(x.lon),acc:nn(x.acc)}
+ for(let [k] of spec(t))y[k]=numeric.includes(k)?nn(x[k])??'':String(x[k]??'').slice(0,300)
+ if(t==='drums'&&!y.code)y.code='Барабан '+x.id
+ return y}
+ for(let t of Object.keys(labels)){a[t]=(raw[t]||[]).map(x=>clean(t,x));check(new Set(a[t].map(x=>x.id)).size===a[t].length)}
+ for(let x of a.segments)check(endpoint(x.start,a).e&&endpoint(x.end,a).e)
+ for(let x of a.runs)check(!x.segment||find('segments',x.segment,a))
+ a.trash=(raw.trash||[]).map(({t,x})=>({t,x:clean(t,x)}))
+ return a
+}
+function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('#bkx').onclick=()=>{try{download(JSON.stringify({app:'kod-proto',v:2,acts,active:S.id}),'zaduvka-'+stamp()+'.json','application/json');S.lbk=Date.now();sv();R();msg('Проверьте файл в загрузках')}catch{msg('Не удалось создать копию')}}
+$('#bkl').onclick=()=>$('#bkf').click()
+$('#bkf').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return
+ try{let d=JSON.parse(await f.text());if(d.app!=='kod-proto'||![1,2].includes(d.v))throw Error()
+ let raw=d.v===1?[{...d.S,kods:d.kods,drums:d.drums.map(x=>({...x,img:d.imgs[x.id]}))}]:d.acts
+ if(!raw.length||raw.some(a=>!Array.isArray(a.kods)))throw Error()
+ let add=raw.map(normalize),i=raw.findIndex(a=>a.id===d.active)
+ if(confirm('Добавить актов — '+add.length+'? Существующие сохранятся. Повторный импорт создаёт дубликаты и увеличивает месячные итоги.'))await switchAct(add[Math.max(i,0)].id,add)
+ }catch{msg('Файл повреждён или имеет другой формат. Импорт отменён.')}}
+boot()
+function excel(monthly){
+ let book={},period=$('#period').value,group=monthly?acts:[S]
+ if(!monthly){
+ book['Акт']=[['Объект','Акт','Дата','Бригада','Населённый пункт','Начало','Конец','Кабель','Труба','Трасса, м','КОДы','Маркеры','Труба, м','Муфты'],[S.obj,S.actNo,S.dAct,S.team,S.town,S.dFrom,S.dTo,S.cab,S.pipe,S.len||total(),S.kc||S.kods.filter(k=>!k.name).length,S.mk,S.mt,S.mf]]
+ book['Точки']=[['Название','Время','Широта','Долгота','Точность, м','Конец','Направление','Вход','Конец кабеля','Запас, м'],...S.kods.flatMap(p=>(p.ends.length?p.ends:[{}]).map((e,i)=>[nm(p),fd(p.ts),p.lat,p.lon,p.acc,e.a?i+1:'',e.c,e.a,e.b,e.z]))]
+ }else{let r=monthRows();book['Итоги']=[['Месяц','Дней по актам','Задуто, м','КОДы','Маркеры','Барабаны','Простой, мин'],[period,r.length,...['meters','count','markers','reels','idle'].map(k=>sum(r,row=>row[1][k]))]]}
+ for(let t of Object.keys(fields)){
+ if(monthly&&['segments','drums'].includes(t))continue
+ book[labels[t]]=[['Объект','Акт',...columns(t)],...group.flatMap(a=>a[t].filter(x=>!monthly||x.date.startsWith(period)).map(x=>[a.obj,a.actNo,...values(t,x,a)]))]
+ }
+ download(workbook(book),'zaduvka-'+(monthly?period:stamp())+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+}
+function workbook(book){
+ const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',main=ns+'spreadsheetml/2006/main',typ='application/vnd.openxmlformats-officedocument.spreadsheetml.',files={},names=Object.keys(book)
+ const links=rows=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+rows.map(([k,v],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+k+'" Target="'+v+'"/>').join('')+'</Relationships>'
+ files['_rels/.rels']=links([['officeDocument','xl/workbook.xml']])
+ files['xl/_rels/workbook.xml.rels']=links(names.map((_,i)=>['worksheet','worksheets/sheet'+(i+1)+'.xml']))
+ files['[Content_Types].xml']='<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+typ+'sheet.main+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+typ+'worksheet+xml"/>').join('')+'</Types>'
+ files['xl/workbook.xml']='<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'
+ names.forEach((n,i)=>{files['xl/worksheets/sheet'+(i+1)+'.xml']='<worksheet xmlns="'+main+'"><cols><col min="1" max="25" width="23" customWidth="1"/></cols><sheetData>'+book[n].map(row=>'<row>'+row.map(v=>typeof v==='number'?'<c><v>'+v+'</v></c>':'<c t="inlineStr"><is><t>'+esc(v).replace(/[\x00-\x08\x0b-\x1f]/g,'')+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>'})
+ const u=n=>[n&255,n>>>8&255],w=n=>[...u(n),...u(n>>>16)],enc=s=>new TextEncoder().encode(s)
+ let parts=[],dir=[],pos=0
+ for(let [name,s] of Object.entries(files)){
+ let data=enc(s),path=enc(name),crc=-1
+ for(let b of data){crc^=b;for(let j=0;j<8;j++)crc=crc>>>1^(crc&1?0xedb88320:0)}
+ let h=[...u(20),0,0,0,0,0,0,33,0,...w(~crc),...w(data.length),...w(data.length),...u(path.length),0,0]
+ parts.push(new Uint8Array([80,75,3,4,...h,...path]),data)
+ dir.push(80,75,1,2,20,0,...h,...w(0),...w(0),0,0,...w(pos),...path)
+ pos+=30+path.length+data.length
+ }
+ let count=Object.keys(files).length
+ return new Blob([...parts,new Uint8Array(dir),new Uint8Array([80,75,5,6,...w(0),...u(count),...u(count),...w(dir.length),...w(pos),0,0])])
+}
+
+</script></body></html>
