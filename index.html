@@ -56,6 +56,28 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 #doc .qi{max-width:none;width:76px}#doc h2{margin-top:14px}summary{cursor:pointer;font-weight:bold}
 .branch{padding:8px 0 2px 12px;border-left:2px solid var(--ac);margin:3px 0 0 6px}.branch small{color:var(--mu)}
 @media print{.w{padding:0;max-width:none}#doc table{font-size:10px}#doc .qi{width:23mm}#msg,dialog{display:none!important}img{max-width:100%}}
+.routeStats{margin:14px 0 6px;font-size:14px}
+.route{margin:12px 0;break-inside:avoid;page-break-inside:avoid}
+.route figcaption{font-size:15px;font-weight:650;overflow-wrap:anywhere;margin-bottom:7px}
+.route .sheet{overflow-x:auto;background:white;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px}
+.route svg{display:block;background:white;margin:auto;width:var(--plot);max-width:max(100%,min(630px,var(--plot)));height:auto;font-family:Arial,sans-serif}
+.route .node{fill:#0c503c;stroke:#06372a;stroke-width:1.4}
+.route .label,.route .badge{fill:white;font-weight:bold}
+.route .line{stroke:#223c35;stroke-width:2.4;stroke-linejoin:round}
+.route .leader{stroke:#668079;stroke-width:1.2}
+.route .length{fill:#e2f4eb;stroke:#7eac99}
+.route .meters{fill:#133e32;font-weight:bold}.route .drum{fill:#314841}
+.route .pin{fill:#104c3d;stroke:white;stroke-width:2}
+.route .open{fill:#bc381d}.route .fixed{fill:#157646}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ .route .sheet{overflow:visible;border:0}
+ .route svg{max-width:100%;max-height:214mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .route .node,.route .length{fill:white;stroke:black}
+ .route .line,.route .leader{stroke:black}
+ .route .label,.route .meters,.route .drum{fill:black}
+ .route figcaption{break-after:avoid}
+}
 </style><link rel="manifest" href="./app.webmanifest"><meta name="theme-color" content="#113657">
 </head><body><div class="w"><div id="app" inert><div id="wn" class="c d" role="alert"></div>
 <div class="hero"><small>ВОЛС　 /　ЗАДУВКА</small><h1 id="title">Открываем журнал…</h1><div class="k" id="metrics"></div><div class="m" style="margin-top:12px" id="state"></div></div>
@@ -72,7 +94,7 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <section class="d" id="tab1">
 <div class="c"><h2>Барабаны</h2><button onclick="formFor('drums')">Добавить барабан</button><div id="dl"></div></div>
 <div class="c"><h2>Участки и ответвления</h2><div class="m">Выберите два свободных конца одного кабеля. Для ответвления выберите другой конец той же точки. Метки у входов определяют длину в трубе.</div><button onclick="formFor('segments')">Связать точки</button><div id="segments"></div></div>
-<div class="c"><h2>Населённый пункт и схема трассы</h2><label>Населённый пункт (необязательно)</label><input type="text" id="town" placeholder="Можно оставить пустым"><div id="sc"></div></div>
+<div class="c"><h2>Схема трассы</h2><label>Населённый пункт (необязательно)</label><input type="text" id="town" placeholder="Можно оставить пустым"><div id="sc"></div></div>
 </section>
 <section class="d" id="tab2"><div class="c"><h2>Журнал работ</h2><button onclick="formFor('days')">Добавить день</button><div id="days"></div></div>
 <div class="c"><h2>Дефекты</h2><button onclick="formFor('faults')">Зафиксировать дефект</button><div id="faults"></div></div>
@@ -1490,7 +1512,7 @@ function bd(){
  +'<h2>Точки ('+cur().length+')</h2><div class="tw"><table><tr><th>Точка</th><th>Время</th><th>Координаты</th><th>Концы кабеля</th><th>QR</th><th>Фото</th></tr>'+(kr||'<tr><td colspan="6">нет</td></tr>')+'</table></div>'
  +'<h2>Использовано</h2><div class="tw"><table><tr><th>Наименование</th><th>Количество</th></tr><tr><td>КОД, шт.</td><td style="height:2.4em">'+esc(S.kc||String(cur().filter(k=>!k.name).length))+'</td></tr><tr><td>Маркеры, шт.</td><td style="height:2.4em">'+esc(S.mk||'')+'</td></tr><tr><td>Труба, м</td><td style="height:2.4em">'+esc(S.mt||'')+'</td></tr><tr><td>Прямой соединитель (муфта), шт.</td><td style="height:2.4em">'+esc(S.mf||'')+'</td></tr></table></div>'
 +report()
- +'<h2>Паспорта барабанов ('+curD().length+')</h2>'+(curD().map(d=>'<div class="nb"><p class="m">Кабель '+esc(d.cab||'—')+', '+fd(d.ts)+'</p><img class="dp dw" alt="" src="'+di(d)+'"></div>').join('')||'<p class="m">нет</p>')+'<div class="nb"><h2>Схема трассы</h2>'+schema(cur(),1)+'</div>'
+ +'<h2>Паспорта барабанов ('+curD().length+')</h2>'+(curD().map(d=>'<div class="nb"><p class="m">Кабель '+esc(d.cab||'—')+', '+fd(d.ts)+'</p><img class="dp dw" alt="" src="'+di(d)+'"></div>').join('')||'<p class="m">нет</p>')+'<div class="routeReport"><h2>Схема трассы</h2>'+schema()+'</div>'
  +'<p class="m">QR-код содержит координаты точки. Запас в КОДе — разница между меткой у входа и меткой на конце кабеля.</p>'
  +'<button class="np" onclick="window.print()" style="margin-top:12px">🖨 Печать / сохранить как PDF</button><p class="m np">В окне печати выберите «Сохранить как PDF».</p></div>';
  }
@@ -1595,16 +1617,139 @@ function restore(i){
  S[t].push(x);S.trash.splice(i,1);sv();R()
 }
 function schema(){
- if(!S.kods.length)return '<div class="m">Добавьте точки и свяжите их участками.</div>'
- let seen=new Set(),edges=new Set()
- function tree(p,depth=0){
- if(seen.has(p.id))return '↪ '+esc(nm(p))
- seen.add(p.id)
- let s='<b>'+esc(nm(p))+'</b>'+S.faults.filter(x=>x.point===p.id).map(x=>'<span style="color:'+(x.status==='Устранён'?'#189764':'#de552f')+'"> ● '+esc(x.type)+'</span>').join('')
- for(let x of S.segments){if(edges.has(x.id))continue;let {l,r,m}=calc(x);if(l.p!==p&&r.p!==p)continue;edges.add(x.id)
- s+='<div class="branch"'+(depth>4?' style="margin:0;padding-left:3px"':'')+'><small>'+m+' м · '+esc(find('drums',x.drum)?.code||'без барабана')+'</small><br>'+tree(l.p===p?r.p:l.p,depth+1)+'</div>'}
- return s}
- return '<div class="m">Схема связей без масштаба · '+total()+' м</div>'+S.kods.map(p=>seen.has(p.id)?'':'<div class="row">'+tree(p)+'</div>').join('')
+ const points=S.kods
+ if(!points.length)return '<p class="m">Добавьте точки и свяжите их участками.</p>'
+ const byId=new Map(points.map((p,i)=>[p.id,{p,i,links:[],children:[],faults:S.faults.filter(f=>f.point===p.id)}]))
+ const nodes=[...byId.values()],edges=[]
+ for(const x of S.segments){
+  const {l,r,m}=calc(x),a=byId.get(l.p?.id),b=byId.get(r.p?.id)
+  if(!a||!b)continue
+  const edge={a,b,m,drum:find('drums',x.drum)?.code||''}
+  edges.push(edge);a.links.push([b,edge]);b.links.push([a,edge])
+ }
+ const wrap=(s,n)=>{let lines=[],line=''
+  for(let word of String(s).trim().split(/\s+/)){
+   if(line&&(line+' '+word).length>n){lines.push(line);line=''}
+   while(word.length>n){lines.push(word.slice(0,n));word=word.slice(n)}
+   line+=(line?' ':'')+word
+  }
+  if(line)lines.push(line);return lines
+ }
+ const cut=(v,n)=>v.length>n?v.slice(0,n-1)+'…':v
+ const textAt=(x,y,t,size=14,cls='',anchor='middle')=>`<text class="${cls}" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}">${esc(t)}</text>`
+ const path=(d,cls='line')=>`<path d="${d}" class="${cls}" fill="none"/>`
+ const frame=(name,w,h,body,note='')=>`<figure class="route"><figcaption>${esc(name)}${S.town?' · '+esc(S.town):''}</figcaption><div class="sheet"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(name)}" viewBox="0 0 ${w} ${h}" style="--plot:${w}px" width="${w}" height="${h}">${body}</svg></div>${note?'<div class="m">'+esc(note)+'</div>':''}</figure>`
+ const flag=n=>!n.faults.length?'':n.faults.every(x=>x.status==='Устранён')?'fixed':'open'
+ function box(n,x,y){
+  const lines=wrap(nm(n.p),13),f=flag(n)
+  return `<g transform="translate(${x} ${y})"><rect x="-67" y="-25" width="134" height="50" rx="12" class="node"/>`+
+   (lines.length<=1?textAt(0,5,lines[0],15,'label'):textAt(0,-3,lines[0],13,'label')+textAt(0,14,cut(lines.slice(1).join(' '),13),13,'label'))+
+   (f?`<circle cx="61" cy="-20" r="10" class="${f}"/>`+textAt(61,-15,f==='open'?'!':'✓',14,'badge'):'')+'</g>'
+ }
+ function tag(e,x,y){
+  return `<rect x="${x-37}" y="${y-13}" width="74" height="26" rx="12" class="length"/>`+textAt(x,y+5,e.m+' м',14,'meters')+(e.drum?textAt(x,y+29,cut(e.drum,12),11,'drum'):'')
+ }
+ // Each trunk follows the deepest remaining child. Later children get separate rows.
+ const seen=new Set(),used=new Set(),extra=[],sheets=[]
+ function visit(n){
+  seen.add(n);n.depth=0
+  for(const [to,e] of n.links){
+   if(used.has(e))continue
+   used.add(e)
+   if(seen.has(to)){extra.push(e);continue}
+   visit(to);n.children.push([to,e]);n.depth=Math.max(n.depth,to.depth+1)
+  }
+  n.children.sort((a,b)=>b[0].depth-a[0].depth||Number(!!a[0].p.name)-Number(!!b[0].p.name)||b[1].m-a[1].m)
+ }
+ let panel={boxes:[],paths:[],tags:[],cols:0,rows:0}
+ function flush(){
+  if(panel.boxes.length)sheets.push(panel)
+  panel={boxes:[],paths:[],tags:[],cols:0,rows:0}
+ }
+ const X=c=>80+c*240,Y=r=>43+r*92
+ function place(n,c,r){
+  panel.cols=Math.max(panel.cols,c+1);panel.rows=Math.max(panel.rows,r+1)
+  panel.last??=[];panel.last[c]=r;panel.boxes.push(box(n,X(c),Y(r)))
+ }
+ function connect(e,c,r,row){
+  const x=X(c),y=Y(r),ty=Y(row)
+  panel.paths.push(path(row===r?'M'+x+' '+y+'H'+X(c+1):'M'+x+' '+(y+11)+'h79q8 0 8 8V'+(ty-8)+'q0 8 8 8H'+X(c+1)))
+  panel.tags.push(tag(e,x+(row===r?120:130),ty))
+ }
+ function layout(n,c,r){
+  place(n,c,r)
+  for(let i=0;i<n.children.length;i++){
+   let [child,e]=n.children[i],row=i?Math.max(r+1,(panel.last[c+1]??-1)+1):r
+   if(c>=3||row>=8||(panel.last[c+1]??-1)>=row){extra.push(e);continue}
+   connect(e,c,r,row);layout(child,c+1,row)
+  }
+ }
+ for(const n of nodes)if(!seen.has(n)){
+  visit(n);if(panel.rows>=8)flush();layout(n,0,panel.rows)
+ }
+ for(let i=0;i<extra.length;i++){
+  const {a,b}=extra[i]
+  if(panel.rows>=8)flush()
+  let row=panel.rows
+  place(a,0,row);connect(extra[i],0,row,row);place(b,1,row)
+  if(b.children.length&&!b.expanded&&a.children.some(([v,e])=>e===extra[i])){
+   b.expanded=true
+   for(let [v,e] of b.children)extra.push(e)
+  }
+ }
+ flush()
+ let out='<div class="routeStats"><b>'+total()+' м в трубе</b> · Точек '+nodes.length+' · Участков '+edges.length+'</div>'
+ if(!edges.length)out+='<p class="m">Нажмите «Связать точки» и выберите концы кабеля. Порядок записи точек не задаёт маршрут.</p>'
+ sheets.forEach((p,i)=>{
+  let title='Схема соединений'+(sheets.length>1?' · '+(i+1)+' из '+sheets.length:'')
+  out+=frame(title,160+240*(p.cols-1),92*p.rows,p.paths.join('')+p.tags.join('')+p.boxes.join(''),'Без масштаба. Длины рассчитаны по меткам кабеля.'+(edges.some(e=>e.drum)?' Под длиной — номер барабана.':''))
+ })
+ const gps=nodes.filter(n=>okc(n.p)),missing=nodes.filter(n=>!okc(n.p))
+ if(gps.length>=2){
+  const lat=gps.reduce((s,n)=>s+n.p.lat,0)/gps.length,cos=Math.cos(lat*Math.PI/180)
+  for(const n of gps){n.u=(n.p.lon-gps[0].p.lon)*cos*111195;n.v=(lat-n.p.lat)*111195}
+  const low=Math.min(...gps.map(n=>n.u)),top=Math.min(...gps.map(n=>n.v)),dx=Math.max(...gps.map(n=>n.u))-low,dy=Math.max(...gps.map(n=>n.v))-top
+  const W=720,H=Math.max(290,Math.min(760,Math.round(540*dy/Math.max(dx,1)+160))),scale=Math.min(530/Math.max(dx,1),(H-144)/Math.max(dy,1))
+  let routes='',dots='',notes='',count=0
+  const boxes=[[650,0,720,90]],compact=gps.length>18
+  for(const n of gps){
+   n.x=Math.round(348+(n.u-low-dx/2)*scale);n.y=Math.round(H/2+(n.v-top-dy/2)*scale)
+   boxes.push([n.x-7,n.y-7,n.x+7,n.y+7])
+   dots+=`<circle cx="${n.x}" cy="${n.y}" r="6" class="pin ${flag(n)}"/>`
+  }
+  for(let e of edges)if(e.a.x!=null&&e.b.x!=null){routes+=path('M'+e.a.x+' '+e.a.y+'L'+e.b.x+' '+e.b.y);count++}
+  const free=(x,y,w,h)=>x-w>=4&&x+w<W-4&&y-h>=4&&y+h<H-4&&!boxes.some(([l,t,r,b])=>x+w>=l&&x-w<=r&&y+h>=t&&y-h<=b)
+  let index=[]
+  for(let n of gps){
+   let name=nm(n.p),label=compact?'№'+(n.i+1):cut(name,16),found=false
+   for(let pass=0;pass<2&&!found;pass++){
+    let w=8+label.length*5
+    for(let d=0;d<=144&&!found;d+=30){
+     for(let [ox,oy] of [[0,-25],[0,25],[w+14,0],[-w-14,0],[w+12,24],[-w-12,-24],[w+12,-24],[-w-12,24]]){
+      let x=n.x+ox+Math.sign(ox)*d,y=n.y+oy+Math.sign(oy)*d
+      if(!free(x,y,w,14))continue
+      boxes.push([x-w-2,y-15,x+w+2,y+15]);found=true
+      routes+=path('M'+n.x+' '+n.y+'L'+x+' '+y,'leader')
+      notes+=`<rect x="${x-w}" y="${y-13}" width="${w*2}" height="26" rx="7" class="node"/>`+textAt(x,y+5,label,14,'label')
+      break
+     }
+    }
+    if(!found)label='№'+(n.i+1)
+   }
+   if(label!==name)index.push((found?label:'Без подписи')+' — '+name)
+  }
+  for(let {a,b,m} of edges)if(a.x!=null&&b.x!=null&&Math.hypot(a.x-b.x,a.y-b.y)>90){
+   let x=(a.x+b.x)/2,y=(a.y+b.y)/2
+   if(free(x,y,38,14)){boxes.push([x-38,y-14,x+38,y+14]);notes+=tag({m},x,y)}
+  }
+  const north=textAt(684,23,'С',17,'meters')+'<path d="M684 30L672 67L684 59L696 67Z" fill="#153f36"/>'
+  out+=frame('Расположение по GPS',W,H,routes+dots+notes+north,'Север вверху. Прямые линии соединяют точки с координатами и не показывают изгибы трубы между ними. Показано участков '+count+' из '+edges.length+'.')
+  if(index.length)out+='<p class="m">'+esc(index.join(' · '))+'</p>'
+ }else out+='<p class="m">Для плана по GPS нужны хотя бы две точки с допустимой погрешностью.</p>'
+ if(missing.length)out+='<p class="m">Нет координат с точностью до '+MAXACC+' м — '+esc(missing.map(n=>nm(n.p)).join(', '))+'</p>'
+ const faults=nodes.flatMap(n=>n.faults.map(f=>nm(n.p)+' · '+f.type+' · '+f.status))
+ if(faults.length)out+='<div class="m">! — открытый дефект, ✓ — устранённый<br>'+faults.map(esc).join('<br>')+'</div>'
+ return out
 }
 function values(t,x,a=S){
  const v=spec(t).map(([k])=>{if(k==='start'||k==='end')return endpoint(x[k],a).title
