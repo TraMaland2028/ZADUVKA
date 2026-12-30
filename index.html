@@ -80,10 +80,17 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
  .route .label,.route .meters,.route .drum{fill:black}
  .route figcaption{break-after:avoid}
 }
+#pending{padding:10px;border-left:3px solid var(--wr);margin-top:10px}
+#policyDialog,#importDialog{overflow-wrap:anywhere}
+#policyDialog ul{padding-left:20px;max-height:20vh;overflow:auto}
+#discard{background:#a52c20;color:white}
+#historyRows details{padding:10px 0;border-bottom:1px solid var(--bd)}
+#historyRows summary{padding:4px 0}
 </style><link rel="manifest" href="./app.webmanifest"><meta name="theme-color" content="#113657">
 </head><body><div class="w"><div id="app" inert><div id="wn" class="c d" role="alert"></div>
 <div class="hero"><small>ВОЛС　 /　ЗАДУВКА</small><h1 id="title">Открываем журнал…</h1><div class="k" id="metrics"></div><div class="m" style="margin-top:12px" id="state"></div></div>
 <nav id="tabs"></nav>
+<div class="c d" id="pending"><b>Есть данные сверх лимита</b><div class="m">Они остаются на устройстве до вашего подтверждения.</div><button class="s" id="cleanupNow" onclick="changeArchive(S.id)">Проверить и сохранить копию</button></div>
 <section id="tab0">
 <div class="c"><h2>Добавить точку</h2>
 <div class="r"><div><label>Следующий №</label><input type="number" id="nx" min="1"></div><div><button class="s" id="ba"></button></div></div>
@@ -98,12 +105,12 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <div class="c"><h2>Участки и ответвления</h2><div class="m">Выберите два свободных конца одного кабеля. Для ответвления выберите другой конец той же точки. Метки у входов определяют длину в трубе.</div><button onclick="formFor('segments')">Связать точки</button><div id="segments"></div></div>
 <div class="c"><h2>Схема трассы</h2><label>Населённый пункт (необязательно)</label><input type="text" id="town" placeholder="Можно оставить пустым"><div id="sc"></div></div>
 </section>
-<section class="d" id="tab2"><div class="c"><h2>Журнал работ</h2><button onclick="formFor('days')">Добавить день</button><div id="days"></div></div>
+<section class="d" id="tab2"><div class="c"><h2>Журнал работ</h2><div class="m" id="logOwner"></div><button onclick="formFor('days')">Добавить день</button><div id="days"></div></div>
 <div class="c"><h2>Дефекты</h2><button onclick="formFor('faults')">Зафиксировать дефект</button><div id="faults"></div></div>
 <div class="c"><h2>Операции задувки</h2><button onclick="formFor('runs')">Добавить операцию</button><div id="runs"></div></div>
-<div class="c"><h2>Итоги за месяц</h2><label>По всем актам на устройстве</label><input type="month" id="period"><div id="month"></div><button class="s" onclick="excel(true)">Excel за месяц</button></div></section>
+<div class="c"><h2>Журнал за 30 дней</h2><div id="logRange" class="m"></div><label for="period">По всем актам, включая удалённые</label><select id="period"><option value="">Все 30 дней</option></select><div id="month"></div><div id="historyRows"></div><button class="s" onclick="excel(true)">Excel за выбранный период</button></div></section>
 <section class="d" id="tab3">
-<div class="c"><h2>Акты и объекты</h2><button onclick="newAct()">Создать новый акт</button><div id="archive"></div></div>
+<div class="c"><h2>Акты и объекты</h2><div class="m" id="actUsage"></div><button onclick="newAct()">Создать новый акт</button><div id="archive"></div></div>
 <div class="c"><label style="margin-top:0">Номер акта</label><input type="text" id="actNo" placeholder="Например: 12"><label>Дата акта</label><input type="date" id="dAct"><div class="r"><div><label>Работы с</label><input type="date" id="dFrom"></div><div><label>Работы по</label><input type="date" id="dTo"></div></div></div>
 <div class="c"><h2>Объект</h2>
 <label for="obj">Участок ВОЛС</label><input type="text" id="obj" placeholder="Например, КОД 1 — КОД 4">
@@ -113,7 +120,7 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <h2 style="margin-top:12px">Использовано</h2>
 <div class="r"><div><label>КОД, шт.</label><input type="text" id="kc" inputmode="numeric"></div><div><label>Маркеры, шт.</label><input type="text" id="mk" inputmode="numeric"></div></div><div class="r"><div><label>Труба, м</label><input type="text" id="mt" inputmode="decimal"></div><div><label>Прямой соединитель (муфта), шт.</label><input type="text" id="mf" inputmode="numeric"></div></div></div>
 <div class="c"><h2>Проверка акта</h2><div id="issues"></div><button id="dc">Сформировать документ</button>
-<button class="s" onclick="excel(false)">Скачать Excel</button></div><div class="c"><h2>Резервная копия</h2><div class="m">Все акты и фотографии в одном файле. Импорт добавляет отдельные акты. Сохраняйте в конце рабочего дня и перед очисткой браузера.</div><div class="r" style="margin-top:8px"><button class="s" id="bkx">💾 Сохранить копию</button><button class="s" id="bkl">📂 Загрузить копию</button></div><input type="file" id="bkf" class="hid" accept=".json,application/json"><div class="m" id="bks" style="margin-top:6px"></div></div>
+<button class="s" onclick="excel(false)">Скачать Excel</button></div><div class="c"><h2>Резервная копия</h2><div class="m">Все сохранённые акты, фотографии и журнал в одном файле. Из копии можно вернуть отдельный акт. Сохраняйте в конце рабочего дня и перед очисткой браузера.</div><div class="r" style="margin-top:8px"><button class="s" id="bkx">💾 Сохранить копию</button><button class="s" id="bkl">📂 Загрузить копию</button></div><input type="file" id="bkf" class="hid" accept=".json,application/json"><div class="m" id="bks" style="margin-top:6px"></div></div>
 
 <div class="c"><h2>Корзина</h2><div id="trash"></div></div><p class="m">Данные остаются в этом браузере. Перед сменой телефона, адреса страницы или очисткой браузера скачайте копию. Фотографии и координаты входят в неё. Не загружайте копию в публичный репозиторий.</p></section>
 <dialog id="dlg"><form method="dialog" id="editForm"></form></dialog>
@@ -123,6 +130,16 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <div id="cam" class="d"><div id="cn"></div><video id="cv" autoplay playsinline muted></video><input type="file" id="fi" class="hid" accept="image/*" capture="environment"><label id="fl" for="fi" class="d">Снять камерой телефона</label><input type="file" id="fg" class="hid" accept="image/*"><label id="fgl" for="fg">Выбрать из галереи</label><div class="cb"><button class="s" id="cx">Отмена</button><button id="cs">Снять</button><button class="s" id="cf">Камера</button></div></div>
 <div id="bar" inert><button class="b" id="b1">+ Точка</button><button class="s b" id="b2">Акт / PDF</button></div>
 <div id="lb" class="d"><div id="lbc">Нажмите на фото, чтобы увеличить. Если текст не читается, закройте и удалите снимок.</div><button class="s" id="lbx">Закрыть</button><div id="lbw"><img id="lbi" alt=""></div></div>
+<dialog id="policyDialog" aria-labelledby="policyTitle"><form method="dialog">
+<h2 id="policyTitle">Удалить данные сверх лимита?</h2><div id="policyNotice"></div>
+<button type="button" id="beforeCopy">Скачать резервную копию</button>
+<p class="m" id="copyNote"></p><button class="s" value="cancel" autofocus>Отмена</button>
+<button id="discard" value="delete">Подтвердить удаление</button></form></dialog>
+<dialog id="importDialog" aria-labelledby="importTitle"><form method="dialog">
+<h2 id="importTitle">Загрузить копию</h2><p id="importInfo"></p>
+<label for="restoreChoice">Что восстановить</label><select id="restoreChoice"></select>
+<div class="r"><button class="s" value="cancel" autofocus>Отмена</button><button value="import">Загрузить</button></div>
+</form></dialog>
 <div id="msg"></div>
 <script>
 /* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase
@@ -1362,23 +1379,184 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10),tod
 let db,acts=[],revision=0,ready=false,queued=Promise.resolve(true),current=0,offline='Проверка офлайн-режима'
 const blank=()=>({...D(),id:uid(),segments:[],faults:[],runs:[],days:[],trash:[],dAct:today()})
 function warn(t){$('#wn').textContent=t;$('#wn').classList.toggle('d',!t)}
-function storeAct(a,batch){
+// Act order is creation/import order, independent of editable dates and last view.
+const ACT_LIMIT=3,JOURNAL_SPAN=30,logTypes=['days','runs','faults']
+let historyLog=[],changing=false,checkedDay=''
+function range30(end=today()){
+ const d=new Date(end+'T00:00:00Z')
+ d.setUTCDate(d.getUTCDate()-(JOURNAL_SPAN-1))
+ return {from:d.toISOString().slice(0,10),to:end}
+}
+function isDay(s){
+ if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return false
+ const d=new Date(s+'T00:00:00Z')
+ return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s
+}
+const actLabel=a=>(a.obj||'Без участка')+' · № '+(a.actNo||'—')
+const hasLog=a=>logTypes.some(t=>a[t].length)
+const sources=()=>[...historyLog,...acts]
+function oldEntry(x,from){return isDay(x.date)&&x.date<from}
+function needsCleanup(from=range30().from){
+ return acts.length>ACT_LIMIT||sources().some(a=>logTypes.some(t=>a[t].some(x=>oldEntry(x,from)))||
+ (a.trash||[]).some(r=>logTypes.includes(r.t)&&oldEntry(r.x,from)))
+}
+// Old journal rows retain their printed labels, not links to points or images.
+function briefLog(a){
+ const log={id:a.id,obj:ss(a.obj),actNo:ss(a.actNo),summaryOnly:true}
+ for(const t of logTypes)log[t]=a[t].map(x=>{
+  if(!idok(x.id))throw Error('Invalid journal id')
+  const row={id:x.id,ts:nn(x.ts)}
+  for(const [key] of spec(t)){
+   let value=x[key]
+   if(!a.summaryOnly&&key==='point'&&value){
+    const p=find('kods',value,a)
+    value=p?nm(p):''
+   }
+   if(!a.summaryOnly&&key==='segment'&&value){
+    const section=find('segments',value,a)
+    value=section?calc(section,a).title:''
+   }
+   row[key]=numeric.includes(key)?nn(value)??'':String(value??'').slice(0,300)
+  }
+  if(t==='faults')Object.assign(row,{lat:nn(x.lat),lon:nn(x.lon),acc:nn(x.acc)})
+  return row
+ })
+ return log
+}
+function emptyStart(a){
+ return a.initial===true&&!a.dr&&!a.trash.length&&!a.kods.length&&!Object.keys(fields).some(t=>a[t].length)
+  &&FL.every(k=>k==='dAct'?a[k]===a.initialDate:!a[k])&&a.next===1&&a.auto&&a.lim===5
+}
+function buildPlan(all,logs,active,range=range30()){
+ const count={days:0,runs:0,faults:0,trash:0}
+ function trim(a){
+  const out={...a}
+  for(const t of logTypes){
+   out[t]=a[t].filter(x=>!oldEntry(x,range.from))
+   count[t]+=a[t].length-out[t].length
+  }
+  if(a.trash){
+   out.trash=a.trash.filter(r=>!logTypes.includes(r.t)||!oldEntry(r.x,range.from))
+   count.trash+=a.trash.length-out.trash.length
+  }
+  return out
+ }
+ const dropped=all.slice(0,-ACT_LIMIT),keep=all.slice(-ACT_LIMIT).map(trim)
+ const ids=new Set(all.map(a=>a.id))
+ if(keep.length===0||ids.size!==all.length||ids.has('meta'))throw Error('Invalid act list')
+ // A restored backup may predate the last journal entry. Preserve rows that
+ // exist only in the ledger, and count rows present in both places once.
+ const full=new Map(all.map(a=>[a.id,a])),history=new Map()
+ for(const log of logs){
+  const copy=history.get(log.id)||{...log,days:[],runs:[],faults:[]}
+  const act=full.get(log.id)
+  for(const t of logTypes){
+   const seen=new Set([...(act?.[t]||[]),...copy[t]].map(x=>x.id))
+   copy[t].push(...log[t].filter(x=>!seen.has(x.id)))
+  }
+  history.set(log.id,copy)
+ }
+ for(const a of dropped){
+  const saved=briefLog(a),extra=history.get(a.id)
+  if(extra)for(const t of logTypes)saved[t].push(...extra[t])
+  history.set(a.id,saved)
+ }
+ const retained=Array.from(history.values(),trim).filter(hasLog)
+ const remove=acts.filter(a=>!keep.some(b=>a.id===b.id))
+ const loses=remove.some(a=>!emptyStart(a))||Object.values(count).some(n=>n>0)
+ return {keep,retained,remove,loses,range,count,selected:keep.find(a=>a.id===active)||keep.at(-1)}
+}
+function storeAct(a,plan=null){
  return new Promise(resolve=>{
  const tx=db.transaction('acts','readwrite'),os=tx.objectStore('acts'),q=os.get('meta')
  let conflict=false
- q.onsuccess=()=>{if((q.result?.revision||0)!==revision){conflict=true;tx.abort();return}
- for(const x of batch||[a])os.put(x,x.id)
- os.put({revision:revision+1,active:a.id},'meta')}
+ q.onsuccess=()=>{
+  if((q.result?.revision||0)!==revision){conflict=true;tx.abort();return}
+  // Apply journal transfer, deletions and new active act together, or none at all.
+  if(plan){
+   for(const old of plan.remove)os.delete(old.id)
+   for(const x of plan.keep)os.put(x,x.id)
+   os.put({historyLog:plan.retained,order:plan.keep.map(x=>x.id)},'journal-30')
+  }else os.put(a,a.id)
+  os.put({revision:revision+1,active:a.id},'meta')
+ }
  tx.oncomplete=()=>{revision++;warn('');resolve(true)}
  tx.onabort=()=>{warn(conflict?'Другая вкладка изменила журнал. Скачайте копию и обновите страницу.':'Запись не сохранена. Скачайте копию и проверьте память устройства.');resolve(false)}
  })
 }
-function sv(q,batch){
- if(!ready)return false
+function sv(){
+ if(!ready||changing)return false
  clearTimeout(sq)
  const a=S
- queued=queued.then(()=>storeAct(a,batch)).catch(()=>{warn('Ошибка сохранения. Скачайте резервную копию.');return false})
+ queued=queued.then(()=>storeAct(a)).catch(()=>{warn('Ошибка сохранения. Скачайте резервную копию.');return false})
  return true
+}
+function policyInfo(){
+ const r=range30(),pending=needsCleanup(r.from)
+ $('#actUsage').textContent='Актов на устройстве — '+acts.length+' из '+ACT_LIMIT+'. Хранятся три последних по порядку создания или импорта. Открытие и правка порядок не меняют.'
+ $('#logRange').textContent='С '+fdate(r.from)+' по '+fdate(r.to)+' включительно. После удаления акта в журнале остаются записи без фотографий.'
+ $('#pending').classList.toggle('d',!pending)
+ $('#cleanupNow').disabled=changing
+}
+function approveRemoval(plan,adding){
+ const dlg=$('#policyDialog'),{days,runs,faults,trash}=plan.count
+ const gone=plan.remove.filter(a=>!emptyStart(a))
+ let notice=gone.length?'<p>В приложении останутся три последних акта. Будут удалены следующие акты со всеми точками, паспортами, фотографиями и корзиной.</p><ul>'+
+ gone.map(a=>'<li>'+esc(actLabel(a))+' · '+(fdate(a.dAct)||'без даты')+'</li>').join('')+'</ul>':''
+ if(days+runs+faults+trash)notice+='<p>Записи до '+fdate(plan.range.from)+' будут удалены. Дней работы — '+days+', операций — '+runs+', дефектов — '+faults+', из корзины — '+trash+'.</p>'
+ $('#policyNotice').innerHTML=notice+'<p>За последние 30 дней сохранятся записи о днях работ, операциях и дефектах. Для удалённых актов — без фотографий.</p>'
+ $('#discard').textContent=adding?'Удалить и продолжить':'Подтвердить удаление'
+ $('#copyNote').textContent='Чтобы восстановить данные позже, скачайте копию и проверьте файл в загрузках.'
+ $('#beforeCopy').onclick=()=>{const name=saveCopy('do-ochistki');$('#copyNote').textContent=name?'Проверьте в загрузках файл '+name:'Не удалось создать копию. Отмените удаление.'}
+ return new Promise(resolve=>{
+  dlg.returnValue='cancel'
+  dlg.onclose=()=>{resolve(dlg.returnValue==='delete');dlg.onclose=null}
+  dlg.showModal()
+  dlg.scrollTop=0
+ })
+}
+async function changeArchive(id,add=[],extraLogs=[]){
+ if(!ready||changing)return false
+ if(gstop){msg('Сначала остановите поиск GPS');return false}
+ changing=true
+ clearTimeout(sq)
+ $('#app').inert=$('#bar').inert=true
+ let success=false
+ try{
+  await queued
+  const base=add.length&&acts.length===1&&emptyStart(acts[0])?[]:acts
+  const plan=buildPlan([...base,...add],[...historyLog,...extraLogs],id)
+  if(plan.loses&&!await approveRemoval(plan,add.length||extraLogs.length)){
+   msg('Удаление отменено. Данные остались на месте.')
+   return false
+  }
+  if(plan.range.to!==today()){msg('Наступил новый день. Повторите операцию.');return false}
+  queued=storeAct(plan.selected,plan)
+  if(!await queued)return false
+  success=true
+  acts=plan.keep;historyLog=plan.retained;S=plan.selected
+  EDIT=null;EV={};$('#doc').innerHTML='';$('#lbi').removeAttribute('src')
+  restoreDraft();fill()
+  if(add.length||extraLogs.length)tab(3)
+  msg('Сохранено. Актов на устройстве — '+acts.length+' из '+ACT_LIMIT)
+  return true
+ }catch(e){
+  console.error(e);warn(success?'Данные сохранены. Обновите страницу.':'Не удалось изменить архив. Скачайте копию и обновите страницу.')
+  return false
+ }finally{
+  changing=false
+  $('#app').inert=$('#bar').inert=false
+  if(!success)sv()
+  policyInfo()
+ }
+}
+function reviewDates(){
+ if(!ready||changing||document.hidden||checkedDay===today()||gstop||EDIT||document.querySelector('dialog[open]')||
+ !$('#cam').classList.contains('d')||!$('#lb').classList.contains('d')||!$('#doc').classList.contains('d'))return
+ checkedDay=today()
+ setupPeriod()
+ month();policyInfo()
+ if(needsCleanup())changeArchive(S.id)
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ready)sv()})
 function restoreDraft(){
@@ -1394,16 +1572,23 @@ async function boot(){
  req.onblocked=req.onerror=reject
  req.onsuccess=()=>{db=req.result;db.onversionchange=()=>db.close();const q=db.transaction('acts').objectStore('acts').getAll();q.onsuccess=()=>resolve(q.result);q.onerror=reject}
  })
- const meta=rows.find(x=>x.active);revision=meta?.revision||0;acts=rows.filter(x=>x.id)
+ const meta=rows.find(x=>x.active),saved=rows.find(x=>Array.isArray(x.historyLog))
+ revision=meta?.revision||0
+ historyLog=saved?.historyLog||[]
+ const order=new Map((saved?.order||[]).map((id,i)=>[id,i]))
+ acts=rows.filter(x=>x.id).sort((a,b)=>(order.get(a.id)??Infinity)-(order.get(b.id)??Infinity))
  if(!acts.length){
  let old=JSON.parse(localStorage.getItem(K)||'null')
  if(old)for(const d of old.drums||[])if(!d.img)d.img=await idb('readonly',s=>s.get(d.id))
- acts=[old?normalize(old):blank()]
+ acts=[old?normalize(old):{...blank(),initial:true,initialDate:today()}]
  }
  S=acts.find(x=>x.id===meta?.active)||acts[0];ready=true
  if(!meta){sv();await queued}
- $('#period').value=today().slice(0,7);restoreDraft();fill();tab(S.obj||S.kods.length?0:3)
+ setupPeriod();restoreDraft();fill();tab(S.obj||S.kods.length?0:3)
  $('#app').inert=$('#bar').inert=false
+ document.addEventListener('visibilitychange',reviewDates)
+ setInterval(reviewDates,60000)
+ reviewDates()
  }catch(e){console.error(e);warn('Журнал не открылся. Проверьте доступ к хранилищу браузера и перезагрузите страницу. Не очищайте данные.');return}
  try{if(!navigator.serviceWorker||location.protocol==='file:')throw Error()
  const reg=await navigator.serviceWorker.register('./sw.js');await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,15000))]);offline='Готово к работе без сети'
@@ -1603,6 +1788,7 @@ function formFor(t,id){
  for(let k in o){o[k]=o[k].trim();if(numeric.includes(k)&&o[k]!==''){o[k]=num(o[k]);if(!Number.isFinite(o[k])||k!=='temp'&&o[k]<0||['machines','people','markers','count','reels'].includes(k)&&!Number.isInteger(o[k]))return 'Проверьте поле «'+spec(t).find(r=>r[0]===k)[1]+'»'}}
  if(t==='runs'&&o.minutes!==''&&o.minutes<=0)return 'Время должно быть больше нуля';if(t==='days'&&o.idle>1440)return 'В сутках 1440 минут';if(t==='drums'&&(!o.code||S.drums.some(d=>d.id!==id&&nk(d.code)===nk(o.code))))return 'Укажите уникальный номер барабана'
  if(t==='segments'&&endpoint(o.start).p===endpoint(o.end).p)return 'Выберите разные точки'
+ if(logTypes.includes(t)&&(!isDay(o.date)||o.date<range30().from||o.date>today()))return 'Укажите дату с '+fdate(range30().from)+' по '+fdate(today())
  if(t==='days'&&S.days.some(d=>d.date===o.date&&d.id!==id))return 'Этот день уже есть в журнале. Исправьте запись.'
  Object.assign(x,o,{img});if(!id)S[t].push(x);else S[t][S[t].findIndex(y=>y.id===id)]=x;sv();R()
  if(isFault&&x.lat==null)gpsFault(x)
@@ -1623,6 +1809,7 @@ function removeItem(t,id){
 }
 function restore(i){
  const {t,x}=S.trash[i]
+ if(logTypes.includes(t)&&oldEntry(x,range30().from))return msg('Запись старше 30 дней. Сохраните её в резервной копии.')
  if(t==='kods'&&x.num&&S.kods.some(p=>p.num===x.num)||t==='days'&&S.days.some(d=>d.date===x.date)||t==='drums'&&S.drums.some(d=>nk(d.code)===nk(x.code)))return msg('Этот номер или дата уже заняты')
  for(let k of ['start','end','drum','point','segment'])if(x[k]&&!choices(t,k,x.id).some(([v])=>v===x[k]))return msg('Сначала восстановите связанные записи или освободите конец')
  S[t].push(x);S.trash.splice(i,1);sv();R()
@@ -1763,7 +1950,8 @@ function schema(){
  return out
 }
 function values(t,x,a=S){
- const v=spec(t).map(([k])=>{if(k==='start'||k==='end')return endpoint(x[k],a).title
+ const v=spec(t).map(([k])=>{if(a.summaryOnly)return x[k]??''
+ if(k==='start'||k==='end')return endpoint(x[k],a).title
  if(k==='segment')return x[k]?calc(find('segments',x[k],a),a).title:''
  return choices(t,k,x.id,a)?.find(([v])=>v===x[k])?.[1]??x[k]??''})
  if(t==='segments'){let c=calc(x,a);v.push(c.m,c.z,c.used)}
@@ -1773,15 +1961,40 @@ function values(t,x,a=S){
 }
 function columns(t){return spec(t).map(r=>r[1]).concat(({segments:['В трубе, м','Запасы, м','Расход, м'],drums:['На участки, м','Остаток, м'],faults:['GPS','Регистрация']})[t]||[])}
 function report(){return Object.keys(fields).map(t=>!S[t].length?'':'<h2>'+({segments:'Участки',drums:'Расход по барабанам',days:'Журнал работ',runs:'Операции задувки',faults:'Дефекты'})[t]+'</h2>'+S[t].map(x=>'<div class="row">'+description(t,x)+(t==='faults'&&x.img?'<br><img class="p" src="'+x.img+'">':'')+'</div>').join('')).join('')}
-function description(t,x){return values(t,x).map((v,i)=>v===''?'':esc(columns(t)[i])+' — <b>'+esc(v)+'</b>').filter(Boolean).join(' · ')}
-function monthRows(){return acts.flatMap(a=>a.days.filter(d=>d.date.startsWith($('#period').value)).map(d=>[a,d]))}
+function description(t,x,a=S){return values(t,x,a).map((v,i)=>v===''?'':esc(columns(t)[i])+' — <b>'+esc(v)+'</b>').filter(Boolean).join(' · ')}
+function setupPeriod(){
+ const {from,to}=range30(),old=$('#period').value
+ const months=[]
+ const cursor=new Date(to.slice(0,7)+'-01T00:00Z')
+ while(cursor.toISOString().slice(0,7)>=from.slice(0,7)){
+  months.push(cursor.toISOString().slice(0,7));cursor.setUTCMonth(cursor.getUTCMonth()-1)
+ }
+ const fmt=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'})
+ $('#period').innerHTML='<option value="">Все 30 дней</option>'+months.map(m=>'<option value="'+m+'">'+fmt.format(new Date(m+'-01T00:00Z'))+'</option>').join('')
+ $('#period').value=months.includes(old)?old:''
+}
+function reportPeriod(){
+ const {from,to}=range30(),m=$('#period').value
+ const start=m&&m+'-01'>from?m+'-01':from
+ const end=m&&m<to.slice(0,7)?new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).toISOString().slice(0,10):to
+ return {start,end,label:fdate(start)+' — '+fdate(end)}
+}
+function periodRows(t){
+ const {start,end}=reportPeriod()
+ return sources().flatMap(a=>a[t].filter(x=>isDay(x.date)&&x.date>=start&&x.date<=end).map(x=>[a,x]))
+                 .sort((a,b)=>b[1].date.localeCompare(a[1].date))
+}
+function monthRows(){return periodRows('days')}
 function month(){
- let rows=monthRows(),runs=acts.flatMap(a=>a.runs.filter(d=>d.date.startsWith($('#period').value))),timed=runs.filter(x=>x.minutes>0)
- $('#month').innerHTML='<p>По журналу · '+rows.length+' записей</p>'+spec('days').slice(1,7).filter(([k])=>k!=='people').map(([k,v])=>v+' — <b>'+sum(rows,r=>r[1][k])+'</b>').join('<br>')+'<p>Операций — '+runs.length+' · '+sum(runs,x=>x.meters)+' м<br>Расход смазки — '+sum(runs,x=>x.liters)+' л'+(timed.length?'<br>Средняя скорость — '+r2(sum(timed,x=>x.meters)/sum(timed,x=>x.minutes))+' м/мин':'')+'</p><div class="m">Журнал и операции показаны отдельно, чтобы избежать двойного подсчёта.</div>'
+ const rows=monthRows(),operations=periodRows('runs'),defects=periodRows('faults')
+ const runs=operations.map(r=>r[1]),timed=runs.filter(x=>x.minutes>0)
+ $('#month').innerHTML='<p><b>'+reportPeriod().label+'</b></p><p>Записей в журнале — '+rows.length+'</p>'+spec('days').slice(1,7).filter(([k])=>k!=='people').map(([k,v])=>v+' — <b>'+sum(rows,r=>r[1][k])+'</b>').join('<br>')+'<p>Операций — '+runs.length+' · '+sum(runs,x=>x.meters)+' м<br>Расход смазки — '+sum(runs,x=>x.liters)+' л'+(timed.length?'<br>Средняя скорость — '+r2(sum(timed,x=>x.meters)/sum(timed,x=>x.minutes))+' м/мин':'')+'</p><div class="m">Журнал и операции показаны отдельно, чтобы избежать двойного подсчёта.</div>'
+ $('#historyRows').innerHTML=[['days','Дни работ',rows],['runs','Операции',operations],['faults','Дефекты',defects]].map(([t,title,items])=>!items.length?'':'<details><summary>'+title+' · '+items.length+'</summary>'+items.map(([a,x])=>'<div class="row"><b>'+esc(actLabel(a))+'</b>'+(a.summaryOnly?' · только журнал':'')+'<div class="m">'+description(t,x,a)+'</div></div>').join('')+'</details>').join('')
 }
 $('#period').onchange=month
 function draw(){
- summary();month()
+ summary();month();policyInfo()
+ $('#logOwner').textContent='Открытый акт · '+actLabel(S)+'. Записи по всем актам — внизу раздела.'
  for(let t of Object.keys(fields)){
  $(t==='drums'?'#dl':'#'+t).innerHTML=S[t].slice().reverse().map(x=>`<div class="row">${description(t,x)}${x.img?'<br><img class="dp" onclick="showImage(this)" src="'+x.img+'">':''}<div class="r"><button class="s" onclick="formFor('${t}','${x.id}')">Исправить</button><button class="s" onclick="removeItem('${t}','${x.id}')">В корзину</button></div></div>`).join('')
  }
@@ -1789,22 +2002,27 @@ function draw(){
  $('#trash').innerHTML=S.trash.map(({t,x},i)=>`<button class="s compact" onclick="restore(${i})">Восстановить · ${labels[t]} · ${esc(x.date||x.code||(t==='kods'?nm(x):fd(x.ts)))}</button>`).join('')||'Пусто'
 }
 function showImage(i){$('#lbi').src=i.src;$('#lbi').className='';$('#lb').classList.remove('d')}
-async function switchAct(id,add=[]){
- if(gstop)return msg('Сначала остановите поиск GPS')
- sv();if(!await queued)return
- const prev=S;$('#app').inert=$('#bar').inert=true;acts.push(...add);S=acts.find(a=>a.id===id)
- sv(1,add.length?add:[S]);const saved=await queued;$('#app').inert=$('#bar').inert=false;if(!saved){S=prev;acts=acts.filter(x=>!add.includes(x));return}
- EDIT=null;EV={};restoreDraft();fill();tab(3)
+async function switchAct(id){
+ if(changing||gstop)return msg('Дождитесь сохранения или остановите поиск GPS')
+ const next=acts.find(a=>a.id===id)
+ if(!next)return
+ sv();changing=true;$('#app').inert=$('#bar').inert=true
+ try{
+  if(!await queued)return
+  queued=storeAct(next)
+  if(!await queued)return
+  S=next;EDIT=null;EV={};restoreDraft();fill();tab(3)
+ }finally{changing=false;$('#app').inert=$('#bar').inert=false;policyInfo()}
 }
 function newAct(){
  if(gstop)return msg('Остановите поиск GPS')
- dialog('Новый акт','<label for="newObj">Участок ВОЛС</label><input required id="newObj" name="obj" type="text" placeholder="Например, КОД 1 — КОД 4" value="'+esc(S.obj)+'" list="objects"><datalist id="objects">'+[...new Set(acts.map(a=>a.obj))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><label>Номер акта</label><input required type="text" name="actNo"><label><input type="checkbox" name="cont" checked>Продолжить нумерацию КОДов объекта</label><div class="m">Текущий акт останется в архиве.</div>',o=>{
+ dialog('Новый акт','<label for="newObj">Участок ВОЛС</label><input required id="newObj" name="obj" type="text" placeholder="Например, КОД 1 — КОД 4" value="'+esc(S.obj)+'" list="objects"><datalist id="objects">'+[...new Set(acts.map(a=>a.obj))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><label>Номер акта</label><input required type="text" name="actNo"><label><input type="checkbox" name="cont" checked>Продолжить нумерацию КОДов объекта</label><div class="m">Лимит — 3 акта. Перед удалением старого акта можно скачать копию или отменить создание.</div>',o=>{
  if(!o.obj.trim()||!o.actNo.trim())return 'Укажите номер акта и участок ВОЛС'
  const list=acts.filter(a=>nk(a.obj)===nk(o.obj))
  if(list.some(a=>nk(a.actNo)===nk(o.actNo)))return 'Такой акт уже существует'
  let a={...blank(),obj:o.obj.trim(),actNo:o.actNo.trim(),team:S.team,cab:S.cab,pipe:S.pipe,lim:S.lim,town:list.at(-1)?.town||''}
  if(o.cont)a.next=Math.max(1,...list.map(b=>b.next),...list.flatMap(b=>b.kods.map(k=>(k.num||0)+1)))
- switchAct(a.id,[a])
+ changeArchive(a.id,[a])
  })
 }
 function normalize(raw){
@@ -1828,25 +2046,73 @@ function normalize(raw){
  return a
 }
 function download(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-$('#bkx').onclick=()=>{try{download(JSON.stringify({app:'kod-proto',v:2,acts,active:S.id}),'zaduvka-'+stamp()+'.json','application/json');S.lbk=Date.now();sv();R();msg('Проверьте файл в загрузках')}catch{msg('Не удалось создать копию')}}
+function saveCopy(tag='backup'){
+ try{
+  const name='zaduvka-'+tag+'-'+stamp()+'-'+String(new Date().getSeconds()).padStart(2,'0')+'.json'
+  download(JSON.stringify({app:'kod-proto',v:3,acts,active:S.id,historyLog}),name,'application/json')
+  return name
+ }catch{return ''}
+}
+$('#bkx').onclick=()=>{
+ const name=saveCopy()
+ if(!name)return msg('Не удалось создать копию')
+ S.lbk=Date.now();sv();R();msg('Проверьте файл в загрузках')
+}
+function readBackup(d){
+ if(d.app!=='kod-proto'||![1,2,3].includes(d.v))throw Error('Unknown backup')
+ const raw=d.v===1?[{...d.S,kods:d.kods,drums:(d.drums||[]).map(x=>({...x,img:d.imgs?.[x.id]||x.img}))}]:d.acts
+ if(!Array.isArray(raw)||!raw.length||raw.some(a=>!Array.isArray(a.kods)))throw Error('Invalid backup')
+ const ids=new Set()
+ const imported=raw.map(a=>{
+  const item=normalize(a)
+  if(idok(a.id)&&a.id!=='meta')item.id=a.id
+  if(ids.has(item.id))throw Error('Duplicate id')
+  ids.add(item.id)
+  return item
+ })
+ const logs=(d.v===3?d.historyLog||[]:[]).map(a=>{
+   if(!idok(a.id)||a.id==='meta'||!logTypes.every(t=>Array.isArray(a[t])))throw Error('Invalid journal')
+   return briefLog({...a,summaryOnly:true})
+ })
+ return {imported,logs,active:d.active}
+}
+function importDialog({imported,logs,active}){
+ const dlg=$('#importDialog'),choice=$('#restoreChoice')
+ const existing=new Set(acts.map(a=>a.id)),seen=new Set(sources().map(a=>a.id))
+ const available=imported.filter(a=>!existing.has(a.id))
+ const extra=logs.filter(a=>!seen.has(a.id))
+ if(!available.length&&!extra.length)return msg('Эти акты и журнал уже на устройстве')
+ choice.innerHTML='<option value="all">'+(available.length?'Последние акты из копии (до трёх) и журнал':'Журнал из копии')+'</option>'+
+   available.slice().reverse().map(a=>'<option value="'+a.id+'">Только '+esc(actLabel(a))+' · '+fdate(a.dAct)+'</option>').join('')
+ $('#importInfo').textContent='В файле актов — '+imported.length+'. Уже на устройстве — '+(imported.length-available.length)+'. Существующие версии этих актов не перезаписываются. Загруженные акты считаются последними.'
+ dlg.returnValue='cancel'
+ dlg.onclose=()=>{
+  dlg.onclose=null
+  if(dlg.returnValue!=='import')return
+  const all=choice.value==='all',add=all?available.slice(-ACT_LIMIT):available.filter(a=>a.id===choice.value)
+  const log=all?[...extra,...available.slice(0,-ACT_LIMIT).filter(a=>!seen.has(a.id)).map(briefLog)]:[]
+  const open=add.find(a=>a.id===active)||add.at(-1)||S
+  changeArchive(open.id,add,log)
+ }
+ dlg.showModal()
+}
 $('#bkl').onclick=()=>$('#bkf').click()
-$('#bkf').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return
- try{let d=JSON.parse(await f.text());if(d.app!=='kod-proto'||![1,2].includes(d.v))throw Error()
- let raw=d.v===1?[{...d.S,kods:d.kods,drums:d.drums.map(x=>({...x,img:d.imgs[x.id]}))}]:d.acts
- if(!raw.length||raw.some(a=>!Array.isArray(a.kods)))throw Error()
- let add=raw.map(normalize),i=raw.findIndex(a=>a.id===d.active)
- if(confirm('Добавить актов — '+add.length+'? Существующие сохранятся. Повторный импорт создаёт дубликаты и увеличивает месячные итоги.'))await switchAct(add[Math.max(i,0)].id,add)
- }catch{msg('Файл повреждён или имеет другой формат. Импорт отменён.')}}
+$('#bkf').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ try{importDialog(readBackup(JSON.parse(await f.text())))}
+ catch{msg('Файл повреждён или имеет другой формат. Импорт отменён.')}
+}
 boot()
 function excel(monthly){
- let book={},period=$('#period').value,group=monthly?acts:[S]
+ let book={},period=$('#period').value||reportPeriod().start+'_'+reportPeriod().end
  if(!monthly){
  book['Акт']=[['Объект','Акт','Дата','Бригада','Населённый пункт','Начало','Конец','Кабель','Труба','Трасса, м','КОДы','Маркеры','Труба, м','Муфты'],[S.obj,S.actNo,S.dAct,S.team,S.town,S.dFrom,S.dTo,S.cab,S.pipe,S.len||total(),S.kc||S.kods.filter(k=>!k.name).length,S.mk,S.mt,S.mf]]
  book['Точки']=[['Название','Время','Широта','Долгота','Точность, м','Конец','Направление','Вход','Конец кабеля','Запас, м'],...S.kods.flatMap(p=>(p.ends.length?p.ends:[{}]).map((e,i)=>[nm(p),fd(p.ts),p.lat,p.lon,p.acc,e.a?i+1:'',e.c,e.a,e.b,e.z]))]
- }else{let r=monthRows();book['Итоги']=[['Месяц','Дней по актам','Задуто, м','КОДы','Маркеры','Барабаны','Простой, мин'],[period,r.length,...['meters','count','markers','reels','idle'].map(k=>sum(r,row=>row[1][k]))]]}
+ }else{let r=monthRows();book['Итоги']=[['Период','Дней по актам','Задуто, м','КОДы','Маркеры','Барабаны','Простой, мин'],[reportPeriod().label,r.length,...['meters','count','markers','reels','idle'].map(k=>sum(r,row=>row[1][k]))]]}
  for(let t of Object.keys(fields)){
  if(monthly&&['segments','drums'].includes(t))continue
- book[labels[t]]=[['Объект','Акт',...columns(t)],...group.flatMap(a=>a[t].filter(x=>!monthly||x.date.startsWith(period)).map(x=>[a.obj,a.actNo,...values(t,x,a)]))]
+ const records=monthly?periodRows(t):S[t].map(x=>[S,x])
+ book[labels[t]]=[['Объект','Акт',...columns(t)],...records.map(([a,x])=>[a.obj,a.actNo,...values(t,x,a)])]
  }
  download(workbook(book),'zaduvka-'+(monthly?period:stamp())+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
 }
