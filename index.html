@@ -12,6 +12,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:640px;margin:0 auto;padding:12px}
+#doc .actHeading{text-align:center;line-height:1.3;margin:16px 0;overflow-wrap:anywhere;break-inside:avoid;break-after:avoid}
+#doc .actHeading span{display:block;margin-top:4px;font-size:16px;text-wrap:balance}
 h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 8px}
 .c{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
 label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
@@ -104,7 +106,7 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <div class="c"><h2>Акты и объекты</h2><button onclick="newAct()">Создать новый акт</button><div id="archive"></div></div>
 <div class="c"><label style="margin-top:0">Номер акта</label><input type="text" id="actNo" placeholder="Например: 12"><label>Дата акта</label><input type="date" id="dAct"><div class="r"><div><label>Работы с</label><input type="date" id="dFrom"></div><div><label>Работы по</label><input type="date" id="dTo"></div></div></div>
 <div class="c"><h2>Объект</h2>
-<label>Объект</label><input type="text" id="obj">
+<label for="obj">Участок ВОЛС</label><input type="text" id="obj" placeholder="Например, КОД 1 — КОД 4">
 <div class="r"><div><label>Бригада</label><input type="text" id="team"></div><div><label>Кабель марка</label><input type="text" id="cab"></div></div><label>Труба (название)</label><input type="text" id="pipe" placeholder="Например: труба 40"></div>
 <div class="c"><h2>Данные для акта</h2><div class="m">Длина в трубе и число КОДов подставляются автоматически. Их можно исправить вручную. Пустые поля остаются в акте пустыми, их можно дописать от руки. Если «КОД, шт.» пусто, в акте будет число КОДов по точкам этого акта.</div>
 <label>Длина трассы в трубе, м</label><input type="text" id="len" inputmode="decimal">
@@ -1504,10 +1506,19 @@ function R(){DQ=null;dq=null;
  $('#sc').innerHTML=schema();
 draw()}
 
+// Format only the printed object line. Keep the original archive key and field intact.
+function actObject(value){
+ const name=String(value??'').trim()
+ const prefix='Строительство ВОЛС на участке '
+ if(/^строительство\s+волс\s+(?!на\s+участке\s*$)/i.test(name))return name
+ const section=name.replace(/^(?:строительство\s+)?волс(?=\s|$)\s*/i,'')
+                   .replace(/^(?:на\s+участке|участок)(?=\s|:|$)\s*:?\s*/i,'')
+ return prefix+(section||'________________')
+}
 function bd(){
  const kr=cur().map(k=>'<tr><td>'+esc(nm(k))+(k.hist.length?'<br><span class="m">был '+esc(k.hist[0].o)+'</span>':'')+'</td><td>'+fd(k.ts)+'</td><td>'+(ll(k)?ll(k)+'<br><span class="m">GPS, ±'+k.acc+' м</span>':'<span style="color:#b45309">'+noc(k)+'</span>')+'</td><td>'+endsHtml(k)+'</td><td>'+qr(k)+'</td><td>'+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'—')+'</td></tr>').join('');
- $('#doc').innerHTML='<div class="c"><button class="s np" onclick="bk()">← Назад</button><h1>Акт регистрации КОДов и задувки № '+((S.actNo||'').trim()?'<u>'+esc(S.actNo.trim())+'</u>':'______')+'</h1>'
- +'<p>Производитель работ: <b>ТОО «DVX GROUP»</b><br>Объект: <b>'+esc(S.obj||'—')+'</b><br>Населённый пункт: <b>'+esc(S.town||'—')+'</b><br>Бригада: <b>'+esc(S.team||'—')+'</b>'+(S.pipe?'<br>Труба: <b>'+esc(S.pipe)+'</b>':'')+'<br>Дата акта: <b>'+(fdate(S.dAct)||'____.____.________')+'</b><br>Сроки производства работ: с <b>'+(fdate(S.dFrom)||'____.____.________')+'</b> по <b>'+(fdate(S.dTo)||'____.____.________')+'</b></p>'+(cur().some(k=>!okc(k))?'<p style="color:#b45309"><b>Внимание:</b> у '+cur().filter(k=>!okc(k)).length+' точек нет координат с точностью не хуже ±'+MAXACC+' м. QR для них не выводится.</p>':'')
+ $('#doc').innerHTML='<div class="c"><button class="s np" onclick="bk()">← Назад</button><h1 class="actHeading">АКТ № '+((S.actNo||'').trim()?'<u>'+esc(S.actNo.trim())+'</u>':'______')+'<span>прокладки волоконно-оптического кабеля методом задувки</span></h1>'
+ +'<p>Производитель работ: <b>ТОО «DVX GROUP»</b><br>Объект: <b>'+esc(actObject(S.obj))+'</b><br>Населённый пункт: <b>'+esc(S.town||'—')+'</b><br>Бригада: <b>'+esc(S.team||'—')+'</b>'+(S.pipe?'<br>Труба: <b>'+esc(S.pipe)+'</b>':'')+'<br>Дата акта: <b>'+(fdate(S.dAct)||'____.____.________')+'</b><br>Сроки производства работ: с <b>'+(fdate(S.dFrom)||'____.____.________')+'</b> по <b>'+(fdate(S.dTo)||'____.____.________')+'</b></p>'+(cur().some(k=>!okc(k))?'<p style="color:#b45309"><b>Внимание:</b> у '+cur().filter(k=>!okc(k)).length+' точек нет координат с точностью не хуже ±'+MAXACC+' м. QR для них не выводится.</p>':'')
  +'<h2>Длина трассы в трубе'+(S.pipe?' ('+esc(S.pipe)+')':'')+'</h2><div class="tw"><table><tr><th>Длина в трубе, м</th></tr><tr><td style="height:2.4em">'+esc(S.len||total()||'')+'</td></tr></table></div>'
  +'<h2>Точки ('+cur().length+')</h2><div class="tw"><table><tr><th>Точка</th><th>Время</th><th>Координаты</th><th>Концы кабеля</th><th>QR</th><th>Фото</th></tr>'+(kr||'<tr><td colspan="6">нет</td></tr>')+'</table></div>'
  +'<h2>Использовано</h2><div class="tw"><table><tr><th>Наименование</th><th>Количество</th></tr><tr><td>КОД, шт.</td><td style="height:2.4em">'+esc(S.kc||String(cur().filter(k=>!k.name).length))+'</td></tr><tr><td>Маркеры, шт.</td><td style="height:2.4em">'+esc(S.mk||'')+'</td></tr><tr><td>Труба, м</td><td style="height:2.4em">'+esc(S.mt||'')+'</td></tr><tr><td>Прямой соединитель (муфта), шт.</td><td style="height:2.4em">'+esc(S.mf||'')+'</td></tr></table></div>'
@@ -1548,7 +1559,7 @@ function summary(){
 function tab(i){current=i;$('#tabs').innerHTML=['Точки','Трасса','Журнал','Акты'].map((v,j)=>{E('tab',j).classList.toggle('d',i!==j);return '<button class="'+(i===j?'':'s')+'" onclick="tab('+j+')">'+v+'</button>'}).join('');$('#b1').textContent=gstop?'Стоп GPS':i===0?'+ Точка':'К точкам';draw();scrollTo(0,0)}
 function checks(){
  const w=[],p=S.kods,n=p.filter(k=>!k.name).map(k=>k.num).sort((a,b)=>a-b)
- if(!S.obj.trim()||!S.actNo.trim()||!S.dAct)w.push('Проверьте объект, номер и дату акта')
+ if(!S.obj.trim()||!S.actNo.trim()||!S.dAct)w.push('Проверьте участок ВОЛС, номер и дату акта')
  if(S.dFrom&&S.dTo&&S.dFrom>S.dTo)w.push('Начало работ позже окончания')
  for(let d of S.drums){
  const spans=S.segments.filter(x=>x.drum===d.id).map(x=>{let {l,r}=calc(x);return [+l.e.b,+r.e.b].sort((a,b)=>a-b)}).sort((a,b)=>a[0]-b[0])
@@ -1787,8 +1798,8 @@ async function switchAct(id,add=[]){
 }
 function newAct(){
  if(gstop)return msg('Остановите поиск GPS')
- dialog('Новый акт','<label>Объект</label><input required name="obj" type="text" value="'+esc(S.obj)+'" list="objects"><datalist id="objects">'+[...new Set(acts.map(a=>a.obj))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><label>Номер акта</label><input required type="text" name="actNo"><label><input type="checkbox" name="cont" checked>Продолжить нумерацию КОДов объекта</label><div class="m">Текущий акт останется в архиве.</div>',o=>{
- if(!o.obj.trim()||!o.actNo.trim())return 'Заполните номер и объект'
+ dialog('Новый акт','<label for="newObj">Участок ВОЛС</label><input required id="newObj" name="obj" type="text" placeholder="Например, КОД 1 — КОД 4" value="'+esc(S.obj)+'" list="objects"><datalist id="objects">'+[...new Set(acts.map(a=>a.obj))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><label>Номер акта</label><input required type="text" name="actNo"><label><input type="checkbox" name="cont" checked>Продолжить нумерацию КОДов объекта</label><div class="m">Текущий акт останется в архиве.</div>',o=>{
+ if(!o.obj.trim()||!o.actNo.trim())return 'Укажите номер акта и участок ВОЛС'
  const list=acts.filter(a=>nk(a.obj)===nk(o.obj))
  if(list.some(a=>nk(a.actNo)===nk(o.actNo)))return 'Такой акт уже существует'
  let a={...blank(),obj:o.obj.trim(),actNo:o.actNo.trim(),team:S.team,cab:S.cab,pipe:S.pipe,lim:S.lim,town:list.at(-1)?.town||''}
