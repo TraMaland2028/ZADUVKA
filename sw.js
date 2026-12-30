@@ -1,6 +1,6 @@
-const prefix='zaduvka:'+self.registration.scope+':',version=prefix+'4.0'
+const prefix='zaduvka:'+self.registration.scope+':',version=prefix+'4.1'
 const root=new URL('./',self.location).href
-const files=['index.html','app.webmanifest','fiber.svg'].map(f=>root+f)
+const files=['index.html','journal-pdf.js','app.webmanifest','fiber.svg'].map(f=>root+f)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})))
