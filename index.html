@@ -92,6 +92,18 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 #discard{background:#a52c20;color:white}
 #historyRows details{padding:10px 0;border-bottom:1px solid var(--bd)}
 #historyRows summary{padding:4px 0}
+#gpsDialog{width:min(94%,420px);padding:18px;overflow-wrap:anywhere}
+.gpsLine{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px}
+#gpsLeft{font-variant-numeric:tabular-nums;color:var(--ac);font-weight:650}
+#gpsSubject{font-size:14px;margin-top:4px}
+.gpsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+.gpsGrid>div{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 4px;text-align:center;font-size:14px;color:var(--mu)}
+.gpsGrid strong{display:block;font-size:clamp(18px,5.7vw,24px);color:var(--tx);font-variant-numeric:tabular-nums;margin-top:3px}
+#gpsBest{color:var(--ac)}
+#gpsCount{font-size:14px;margin-top:4px}
+#gpsNote{margin:12px 0}
+#gpsHelp{margin:12px 0;font-size:14px}
+#gpsHelp summary{color:var(--ac)}
 </style><link rel="manifest" href="./app.webmanifest"><meta name="theme-color" content="#113657">
 <script defer src="./journal-pdf.js"></script>
 </head><body><div class="w"><div id="app" inert><div id="wn" class="c d" role="alert"></div>
@@ -109,7 +121,9 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <label>Название точки (пусто = КОД)</label><input type="text" id="pn" list="pnl" placeholder="КОД"><datalist id="pnl"></datalist><button class="s" id="ph" style="margin-top:10px">📷 Фото места</button><div class="m" id="phs"></div>
 <h2 style="margin-top:12px">Концы кабеля в точке (до 5)</h2><div id="en"></div>
 <div class="r" style="margin-top:8px"><button class="s" id="e3">+ Добавить конец</button><button class="s" id="e4">− Убрать конец</button></div>
-<button class="b" id="ad" style="margin-top:10px">Добавить точку</button><div class="m" style="margin-top:6px">Координаты принимаются только с точностью ≤ <b id="ma">5</b> м. Включите браузеру «Точное местоположение» и режим высокой точности, встаньте на открытом месте и подождите, пока точность дойдёт до нужной. Повторное нажатие на кнопку во время поиска останавливает его.</div><label>Допустимая погрешность GPS, м</label><input type="number" id="mxa" min="1" max="50" step="1"></div>
+<button class="b" id="ad" style="margin-top:10px">Добавить точку</button><div class="m" style="margin-top:6px">Поиск длится до 2 минут. Точка получит координаты, когда погрешность будет не больше <b id="ma">5</b> м. Оставайтесь у точки до конца поиска.</div>
+<button class="s" id="gpsTest" type="button">Проверить GPS без записи</button>
+<label for="mxa">Допустимая погрешность GPS, м</label><input type="number" id="mxa" min="1" max="50" step="1"></div>
 <div class="c"><h2>Точки</h2><div id="kl"></div></div>
 </section>
 <section class="d" id="tab1">
@@ -146,6 +160,23 @@ dialog{width:min(94%,520px);background:var(--cd);border:1px solid var(--bd);bord
 <div id="cam" class="d"><div id="cn"></div><video id="cv" autoplay playsinline muted></video><input type="file" id="fi" class="hid" accept="image/*" capture="environment"><label id="fl" for="fi" class="d">Снять камерой телефона</label><input type="file" id="fg" class="hid" accept="image/*"><label id="fgl" for="fg">Выбрать из галереи</label><div class="cb"><button class="s" id="cx">Отмена</button><button id="cs">Снять</button><button class="s" id="cf">Камера</button></div></div>
 <div id="bar" inert><button class="b" id="b1">+ Точка</button><button class="s b" id="b2">Акт / PDF</button></div>
 <div id="lb" class="d"><div id="lbc">Нажмите на фото, чтобы увеличить. Если текст не читается, закройте и удалите снимок.</div><button class="s" id="lbx">Закрыть</button><div id="lbw"><img id="lbi" alt=""></div></div>
+<dialog id="gpsDialog" aria-labelledby="gpsTitle">
+<div class="gpsLine"><b id="gpsTitle">Поиск GPS</b><span id="gpsLeft"></span></div>
+<div class="m" id="gpsSubject"></div>
+<div class="gpsGrid">
+ <div>Сейчас<strong id="gpsCurrent">—</strong></div>
+ <div>Лучший замер<strong id="gpsBest">—</strong></div>
+</div>
+<div id="gpsTarget"></div>
+<div class="m" id="gpsCount"></div>
+<p role="status" id="gpsNote"></p>
+<details id="gpsHelp"><summary>Как улучшить точность</summary>
+<p>Стойте у самой точки под открытым небом. Держите приложение открытым и не гасите экран.</p>
+<p>На Android проверьте разрешение «Точное местоположение» для приложения или браузера и доступ сайта к геоданным.</p>
+<p>Повышение допустимой погрешности не улучшает точность телефона.</p></details>
+<button id="gpsAgain" class="d" type="button">Повторить поиск</button>
+<button id="gpsStop" class="s" type="button">Остановить поиск</button>
+</dialog>
 <dialog id="policyDialog" aria-labelledby="policyTitle"><form method="dialog">
 <h2 id="policyTitle">Удалить данные сверх лимита?</h2>
 <div id="closedMonths" class="d">
@@ -1652,14 +1683,92 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 function msg(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(mt);mt=setTimeout(()=>m.style.display='none',3500)}
 const fd=t=>t?new Date(t).toLocaleString('ru-RU'):'—';
 const nm=k=>k.name?k.name:'КОД '+(k.num!=null?k.num:k.tmp);
-let MAXACC=5;const fdate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('.'):'';const okc=k=>k.lat!=null&&k.lon!=null&&k.acc!=null&&k.acc<=MAXACC;
+let MAXACC=5;const fdate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('.'):'';const okc=k=>validPosition(k)&&k.acc<=MAXACC;
 const ll=k=>okc(k)?k.lat.toFixed(6)+', '+k.lon.toFixed(6):null;
 let WAIT=null;
-const noc=k=>k.id===WAIT?'⏳ Идёт поиск координат…':'⚠ Координаты не получены с нужной точностью'+(k.acc!=null?' (лучшая ±'+k.acc+' м, нужно ≤ '+MAXACC+' м)':' (замера нет)');
+const noc=k=>k.id===WAIT?'⏳ Идёт поиск координат…':'⚠ Координаты не получены с нужной точностью'+(k.acc!=null?' (лучшая '+accuracyText(k.acc)+', нужно ≤ '+MAXACC+' м)':' (замера нет)');
 
 function qr(k){if(!okc(k))return '';const q=new QR(0,0);q.addData('geo:'+k.lat.toFixed(6)+','+k.lon.toFixed(6));q.make();let n=q.getModuleCount(),path='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))path+='M'+j+' '+i+'h1v1h-1z';return '<svg class="qi" viewBox="-4 -4 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><path fill="black" d="'+path+'"/></svg>'}
-const gps=(ms,tick,reg)=>new Promise(r=>{if(!navigator.geolocation)return r(null);let best=null,w,t;const done=()=>{clearTimeout(t);navigator.geolocation.clearWatch(w);r(best)};w=navigator.geolocation.watchPosition(p=>{const c={lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.ceil(p.coords.accuracy)};if(!best||c.acc<best.acc)best=c;if(tick)tick(best);if(best.acc<=MAXACC)done()},e=>{if(e.code===1)done()},{enableHighAccuracy:true,timeout:15000,maximumAge:0});t=setTimeout(done,ms||30000);if(reg)reg(done)});
-function setFix(k,g){if(!g)return false;if(g.acc<=MAXACC){k.lat=g.lat;k.lon=g.lon;k.acc=g.acc;return true}if(k.lat==null&&(k.acc==null||g.acc<k.acc))k.acc=g.acc;return false}
+// Keep the original precision for selection and acceptance. For display only,
+// round upwards to a tenth so that a rejected fix never appears below the limit.
+const accuracyText=n=>'±'+(Math.ceil(n*10)/10).toLocaleString('ru-RU',{maximumFractionDigits:1})+' м'
+const validPosition=k=>Number.isFinite(k.lat)&&Math.abs(k.lat)<=90&&Number.isFinite(k.lon)&&Math.abs(k.lon)<=180&&Number.isFinite(k.acc)&&k.acc>=0
+const POINT_SEARCH_MS=120000
+// Keep the continuous watch running while asking for a fresh reading during
+// a pause. Some browsers send very few watch events when standing still.
+function gps(ms,tick,registerStop,limit=MAXACC){
+ return new Promise(resolve=>{
+  const start=Date.now(),end=start+ms,geo=navigator.geolocation
+  const high={enableHighAccuracy:true,maximumAge:0}
+  let best=null,currentFix=null,lastStamp=0,count=0,retries=0
+  let lastReading=start,lastGain=start,lastRequest=start,pending=false
+  let timer,watch,done=false
+  const state=()=>({best,currentFix,count,retries,limit,pending,
+   left:Math.max(0,Math.ceil((end-Date.now())/1000)),
+   age:Math.max(0,Math.floor((Date.now()-lastReading)/1000))})
+  function finish(reason){
+   if(done)return
+   done=true
+   clearInterval(timer)
+   if(watch!=null)geo.clearWatch(watch)
+   resolve({...state(),reason})
+  }
+  const display=()=>{if(tick)tick(state())}
+  function accept(p){
+   if(done)return
+   const now=Date.now()
+   if(now>=end)return finish('timeout')
+   if(document.hidden||!p?.coords)return
+   const {latitude:lat,longitude:lon,accuracy:acc}=p.coords
+   const fix={lat,lon,acc},stamp=p.timestamp
+   // The watch and the extra request may deliver the very same reading.
+   if(!validPosition(fix)||!Number.isFinite(stamp)||stamp<start||stamp<lastStamp)return
+   if(stamp===lastStamp&&currentFix&&acc>=currentFix.acc)return
+   lastStamp=stamp;lastReading=now;currentFix=fix;count++
+   if(!best||acc<best.acc){best=fix;lastGain=now}
+   display()
+   if(best.acc<=limit)finish('ok')
+  }
+  function failure(error){
+   if(error?.code===1||error?.name==='SecurityError')finish('denied')
+   // Temporary unavailability and individual timeouts do not end the session.
+  }
+  function pulse(){
+   if(done)return
+   const now=Date.now()
+   if(now>=end)return finish('timeout')
+   if(document.hidden)return
+   const stalled=now-lastReading>=12000||now-lastGain>=25000
+   if(stalled&&!pending&&now-lastRequest>=12000&&typeof geo.getCurrentPosition==='function'){
+    pending=true;lastRequest=now;retries++
+    // getCurrentPosition has no cancellation API. Ignore every late callback
+    // after Stop or timeout, including those from the previous point.
+    try{
+     geo.getCurrentPosition(p=>{pending=false;accept(p)},e=>{pending=false;failure(e)},
+      {...high,timeout:Math.min(9000,end-now)})
+    }catch(e){pending=false;failure(e)}
+   }
+   if(!done)display()
+  }
+  if(registerStop)registerStop(()=>finish('stop'))
+  display()
+  if(!geo||typeof geo.watchPosition!=='function')return finish('unsupported')
+  timer=setInterval(pulse,1000)
+  try{
+   watch=geo.watchPosition(accept,failure,{...high,timeout:ms})
+   if(done&&watch!=null)geo.clearWatch(watch)
+  }catch(e){finish(e.name==='SecurityError'?'denied':'unsupported')}
+ })
+}
+function setFix(k,g,limit=MAXACC){
+ if(!g||!validPosition(g))return false
+ if(g.acc<=limit){
+  if(!validPosition(k)||g.acc<k.acc){k.lat=g.lat;k.lon=g.lon;k.acc=g.acc}
+  return true
+ }
+ if(k.lat==null&&(k.acc==null||g.acc<k.acc))k.acc=g.acc
+ return false
+}
 
 let ms=null,face='environment',cb=null,cm=360,cq=.5;
 let ct=0;
@@ -1679,7 +1788,7 @@ const DI={},di=d=>d.img||DI[d.id]||'';
 const idb=(m,f)=>new Promise(r=>{try{const q=indexedDB.open('kod-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onerror=q.onblocked=()=>r(null);q.onsuccess=()=>{const c=q.result,t=c.transaction('i',m);let x;try{x=f(t.objectStore('i'))}catch(e){c.close();return r(null)}t.oncomplete=()=>{c.close();r(x&&x.result!==undefined?x.result:true)};t.onerror=t.onabort=()=>{c.close();r(null)}}}catch(e){r(null)}});
 function lb(id){const d=S.drums.find(x=>x.id===id),s=d&&di(d);if(!s)return;const i=$('#lbi');i.className='';i.src=s;$('#lbw').scrollTo(0,0);$('#lb').classList.remove('d')}
 $('#lbi').onclick=e=>e.target.classList.toggle('z');$('#lbx').onclick=()=>{$('#lb').classList.add('d');$('#lbi').removeAttribute('src')};
-$('#b1').onclick=()=>{if(gstop||current===0)$('#ad').click();else tab(0)};$('#b2').onclick=()=>$('#dc').click();
+$('#b1').onclick=()=>{if(current===0)$('#ad').click();else tab(0)};$('#b2').onclick=()=>$('#dc').click();
 let ne=2;const E=(p,i)=>$('#'+p+i),ok4=v=>/^\d{4}$/.test(v),slack=(a,b)=>Math.abs(+b-+a);
 function mkEnds(){$('#en').innerHTML=[1,2,3,4,5].map(i=>'<div id="er'+i+'"'+(i>2?' class="d"':'')+'><label>Конец '+i+'</label><input type="text" id="ec'+i+'" placeholder="Кабель / направление (необязательно)"><div class="r" style="margin-top:6px"><input type="text" id="ea'+i+'" placeholder="Метка у входа" inputmode="numeric" maxlength="4"><input type="text" id="eb'+i+'" placeholder="Метка на конце" inputmode="numeric" maxlength="4"></div><div class="m" id="ez'+i+'"></div></div>').join('')}
 $('#en').oninput=e=>{const t=e.target;if(/^e[ab]\d$/.test(t.id))t.value=t.value.replace(/\D/g,'');if(/^e[acb]\d$/.test(t.id)){const i=t.id.slice(2),a=E('ea',i).value,b=E('eb',i).value;E('ez',i).textContent=ok4(a)&&ok4(b)?'Запас в КОДе: '+slack(a,b)+' м':''}saveDraft()};
@@ -1701,18 +1810,86 @@ $('#mxa').oninput=e=>{const v=parseFloat(e.target.value);if(v>=1&&v<=50){S.lim=v
 FL.forEach(i=>$('#'+i).oninput=e=>{S[i]=e.target.value;svd();summary();if(i==='town')$('#sc').innerHTML=schema()});
 
 function numFor(k){if(S.auto){while(S.kods.some(x=>x.num===S.next))S.next++;k.num=S.next++}else k.tmp='Т-'+String(S.tmp++).padStart(3,'0')}
-let gstop=null;$('#ad').onclick=async()=>{if(gstop){gstop();return}
+let gstop=null
+function gpsReadout(s){
+ $('#gpsLeft').textContent=Math.floor(s.left/60)+':'+String(s.left%60).padStart(2,'0')
+ $('#gpsCurrent').textContent=s.currentFix?accuracyText(s.currentFix.acc):'—'
+ $('#gpsBest').textContent=s.best?accuracyText(s.best.acc):'—'
+ $('#gpsCount').textContent='Замеров — '+s.count+' · Повторов — '+s.retries
+ const hint=s.pending?'Запрашиваем свежий замер…':s.age>=10?'Ждём обновления от телефона…':'Оставайтесь у точки и держите экран включённым.'
+ if($('#gpsNote').textContent!==hint)$('#gpsNote').textContent=hint
+}
+function gpsMessage(reason,count){
+ if(reason==='denied')return 'Нет доступа к местоположению. Проверьте разрешения приложения и сайта.'
+ if(reason==='unsupported')return 'Геолокация недоступна. Откройте страницу в браузере с доступом к местоположению.'
+ if(!count)return 'За 2 минуты телефон не передал свежих координат.'
+ if(count===1)return 'За 2 минуты получен только один замер. Нужная точность не достигнута.'
+ return 'За 2 минуты нужная точность не достигнута.'
+}
+// The test, a new point and a retry all exercise the same location provider.
+// Only an existing point in the original act may receive a fix.
+async function measurePoint(k=null){
+ if(changing||gstop||!ready)return
+ const a=S,limit=MAXACC,dlg=$('#gpsDialog'),again=$('#gpsAgain'),stop=$('#gpsStop')
+ if(k&&!a.kods.includes(k))return
+ $('#gpsTitle').textContent=k?'Поиск GPS':'Проверка GPS'
+ $('#gpsSubject').textContent=k?nm(k):'Без записи точки и координат'
+ $('#gpsTarget').textContent='Допуск — до '+limit+' м'
+ $('#gpsHelp').open=false
+ stop.disabled=false
+ again.classList.add('d');again.onclick=null
+ stop.textContent='Остановить поиск'
+ stop.onclick=()=>{if(gstop)gstop();else dlg.close()}
+ dlg.oncancel=()=>gstop?.()
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
+ WAIT=k?.id||null
+ let result
+ try{
+  result=await gps(POINT_SEARCH_MS,gpsReadout,f=>{gstop=f},limit)
+ }finally{
+  gstop=null;WAIT=null
+ }
+ const {best,reason,count}=result
+ $('#gpsLeft').textContent=''
+ const ok=reason==='ok'
+ if(k){
+  if(S!==a||!a.kods.includes(k)){dlg.close();return}
+  stop.disabled=true
+  const accepted=setFix(k,best,limit)
+  const writing=sv()
+  R()
+  const saved=writing&&await queued
+  stop.disabled=false
+  if(!saved){dlg.close();msg('Не удалось сохранить точку. Проверьте хранилище и скачайте копию.');return}
+  if(ok&&accepted){dlg.close();msg('Координаты сохранены · '+accuracyText(k.acc));return}
+ }
+ if(reason==='stop'){
+  dlg.close()
+  msg(!k?'Проверка остановлена':k.lat==null?'Поиск остановлен. Точка сохранена без координат.':'Поиск остановлен. Прежние координаты сохранены.')
+  return
+ }
+ $('#gpsTitle').textContent=ok?'Точность достигнута':'Поиск завершён'
+ const status=!k?'':k.lat==null?' Точка сохранена без координат.':' Прежние координаты сохранены.'
+ $('#gpsNote').textContent=ok?'Точность в пределах допуска. Для привязки к точке нажмите «Уточнить координаты» у нужной записи.':gpsMessage(reason,count)+status
+ stop.textContent='Закрыть'
+ again.classList.remove('d');again.onclick=()=>measurePoint(k)
+}
+addEventListener('pagehide',()=>gstop?.())
+$('#gpsTest').onclick=()=>measurePoint()
+function regps(id){
+ const k=S.kods.find(x=>x.id===id)
+ if(k)return measurePoint(k)
+}
+
+$('#ad').onclick=async()=>{if(gstop||changing||!ready)return
  const pv=$('#pn').value.trim().slice(0,60),pnm=pv.toUpperCase()==='КОД'?'':pv;
  const en=readEnds(!!pnm);if(!en)return;const nv=parseInt($('#nx').value);if(nv>0)S.next=nv;
  const k={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:null,tmp:null,lat:null,lon:null,acc:null,man:false,ts:Date.now(),ph:ph,team:S.team,name:pnm,hist:[],ends:en};
  if(!pnm)numFor(k);
  S.kods.push(k);clrEnds();ph=null;S.dr=null;$('#pn').value='';$('#phs').textContent='';WAIT=k.id;sv();R();
- const b=$('#ad');b.textContent='Ищу GPS…';$('#b1').textContent='Стоп GPS';msg('Точка записана. Определяю координаты…');
- try{const g=await gps(60000,x=>{b.textContent='GPS ±'+x.acc+' м, нужно ≤ '+MAXACC+' · нажмите, чтобы остановить'},f=>gstop=f);
-  const ok=setFix(k,g);WAIT=null;sv();R();
-  if(await queued)msg(ok?'Координаты записаны: ±'+k.acc+' м':'Точка сохранена БЕЗ координат. '+(g?'Лучшая точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м.':'GPS недоступен.')+' Выйдите на открытое место и нажмите «Уточнить координаты»')}
- finally{gstop=null;WAIT=null;b.textContent='Добавить точку';$('#b1').textContent='+ Точка'}};
-async function regps(id,b){const k=S.kods.find(x=>x.id===id);if(!k)return;b.disabled=true;msg('Определяю координаты…');try{const g=await gps(30000,x=>msg('Ищу точные координаты… сейчас ±'+x.acc+' м (нужно ≤ '+MAXACC+' м)'));if(!g)return msg('GPS недоступен. Проверьте разрешение на геолокацию');const ok=setFix(k,g);sv();R();msg(ok?'Координаты сохранены: ±'+g.acc+' м':'Точность ±'+g.acc+' м, нужно ≤ '+MAXACC+' м. Прежние данные сохранены, повторите на открытом месте')}finally{b.disabled=false}}
+ await measurePoint(k)
+}
 
 let EDIT=null,EN=2,DQ=null;
 let EV={};const evv=(id,d)=>id in EV?EV[id]:d;$('#kl').oninput=e=>{const t=e.target;if(EDIT&&/^x/.test(t.id))EV[t.id]=t.value};
@@ -1737,7 +1914,7 @@ function asg(id){const k=S.kods.find(x=>x.id===id),v=parseInt($('#a'+id).value);
 function R(){DQ=null;dq=null;
  $('#kc').placeholder='авто: '+cur().filter(k=>!k.name).length;$('#ma').textContent=MAXACC;$('#pnl').innerHTML=[...new Set(['ККС колодец','Школа','Акимат'].concat(S.kods.map(k=>k.name).filter(Boolean)))].map(n=>'<option value="'+esc(n)+'">').join('');$('#bks').textContent=S.lbk?'Последняя копия: '+fd(S.lbk)+(S.kods.some(k=>k.ts>S.lbk)||S.drums.some(d=>d.ts>S.lbk)?' · после неё добавлены новые данные':''):(S.kods.length?'Копия ещё не сохранялась':'');
  $('#ba').textContent='Авто: '+(S.auto?'вкл':'выкл');$('#nx').value=S.next;
- $('#kl').innerHTML=S.kods.length?S.kods.slice().reverse().map(k=>'<div class="i"><div>'+(EDIT===k.id?'':qr(k))+'</div><div><b>'+esc(nm(k))+'</b> <span class="m">'+fd(k.ts)+'</span><div class="m">'+(ll(k)?ll(k)+' (±'+k.acc+' м)':'<span class="t">'+noc(k)+'</span>')+'</div>'+(EDIT===k.id?editHtml(k):endsHtml(k))+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'')+(k.num==null&&!k.name?'<div class="r" style="margin-top:6px"><input type="number" id="a'+k.id+'" placeholder="Присвоить №"><button class="s" onclick="asg(\''+k.id+'\')">Присвоить</button></div>':'')+(!okc(k)?'<button class="s" style="margin-top:6px" onclick="regps(\''+k.id+'\',this)">Уточнить координаты</button>':'')+actHtml(k)+'</div></div>').join(''):'<p class="m">Пока нет точек</p>';
+ $('#kl').innerHTML=S.kods.length?S.kods.slice().reverse().map(k=>'<div class="i"><div>'+(EDIT===k.id?'':qr(k))+'</div><div><b>'+esc(nm(k))+'</b> <span class="m">'+fd(k.ts)+'</span><div class="m">'+(ll(k)?ll(k)+' ('+accuracyText(k.acc)+')':'<span class="t">'+noc(k)+'</span>')+'</div>'+(EDIT===k.id?editHtml(k):endsHtml(k))+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'')+(k.num==null&&!k.name?'<div class="r" style="margin-top:6px"><input type="number" id="a'+k.id+'" placeholder="Присвоить №"><button class="s" onclick="asg(\''+k.id+'\')">Присвоить</button></div>':'')+(!okc(k)?'<button class="s" style="margin-top:6px" onclick="regps(\''+k.id+'\')">Уточнить координаты</button>':'')+actHtml(k)+'</div></div>').join(''):'<p class="m">Пока нет точек</p>';
  $('#sc').innerHTML=schema();
 draw()}
 
@@ -1751,7 +1928,7 @@ function actObject(value){
  return prefix+(section||'________________')
 }
 function bd(){
- const kr=cur().map(k=>'<tr><td>'+esc(nm(k))+(k.hist.length?'<br><span class="m">был '+esc(k.hist[0].o)+'</span>':'')+'</td><td>'+fd(k.ts)+'</td><td>'+(ll(k)?ll(k)+'<br><span class="m">GPS, ±'+k.acc+' м</span>':'<span style="color:#b45309">'+noc(k)+'</span>')+'</td><td>'+endsHtml(k)+'</td><td>'+qr(k)+'</td><td>'+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'—')+'</td></tr>').join('');
+ const kr=cur().map(k=>'<tr><td>'+esc(nm(k))+(k.hist.length?'<br><span class="m">был '+esc(k.hist[0].o)+'</span>':'')+'</td><td>'+fd(k.ts)+'</td><td>'+(ll(k)?ll(k)+'<br><span class="m">GPS, '+accuracyText(k.acc)+'</span>':'<span style="color:#b45309">'+noc(k)+'</span>')+'</td><td>'+endsHtml(k)+'</td><td>'+qr(k)+'</td><td>'+(k.ph?'<img class="p" alt="" src="'+k.ph+'">':'—')+'</td></tr>').join('');
  $('#doc').innerHTML='<div class="c"><button class="s np" onclick="bk()">← Назад</button><h1 class="actHeading">АКТ № '+((S.actNo||'').trim()?'<u>'+esc(S.actNo.trim())+'</u>':'______')+'<span>прокладки волоконно-оптического кабеля методом задувки</span></h1>'
  +'<p>Производитель работ: <b>ТОО «DVX GROUP»</b><br>Объект: <b>'+esc(actObject(S.obj))+'</b><br>Населённый пункт: <b>'+esc(S.town||'—')+'</b><br>Бригада: <b>'+esc(S.team||'—')+'</b>'+(S.pipe?'<br>Труба: <b>'+esc(S.pipe)+'</b>':'')+'<br>Дата акта: <b>'+(fdate(S.dAct)||'____.____.________')+'</b><br>Сроки производства работ: с <b>'+(fdate(S.dFrom)||'____.____.________')+'</b> по <b>'+(fdate(S.dTo)||'____.____.________')+'</b></p>'+(cur().some(k=>!okc(k))?'<p style="color:#b45309"><b>Внимание:</b> у '+cur().filter(k=>!okc(k)).length+' точек нет координат с точностью не хуже ±'+MAXACC+' м. QR для них не выводится.</p>':'')
  +'<h2>Длина трассы в трубе'+(S.pipe?' ('+esc(S.pipe)+')':'')+'</h2><div class="tw"><table><tr><th>Длина в трубе, м</th></tr><tr><td style="height:2.4em">'+esc(S.len||total()||'')+'</td></tr></table></div>'
@@ -1791,7 +1968,7 @@ function summary(){
  $('#len').placeholder='авто: '+total()
  $('#issues').innerHTML=checks().map(x=>'<div class="t">• '+esc(x)+'</div>').join('')||'Замечаний нет'
 }
-function tab(i){current=i;$('#tabs').innerHTML=['Точки','Трасса','Журнал','Акты'].map((v,j)=>{E('tab',j).classList.toggle('d',i!==j);return '<button class="'+(i===j?'':'s')+'" onclick="tab('+j+')">'+v+'</button>'}).join('');$('#b1').textContent=gstop?'Стоп GPS':i===0?'+ Точка':'К точкам';draw();scrollTo(0,0)}
+function tab(i){current=i;$('#tabs').innerHTML=['Точки','Трасса','Журнал','Акты'].map((v,j)=>{E('tab',j).classList.toggle('d',i!==j);return '<button class="'+(i===j?'':'s')+'" onclick="tab('+j+')">'+v+'</button>'}).join('');$('#b1').textContent=i===0?'+ Точка':'К точкам';draw();scrollTo(0,0)}
 function checks(){
  const w=[],p=S.kods,n=p.filter(k=>!k.name).map(k=>k.num).sort((a,b)=>a-b)
  if(!S.obj.trim()||!S.actNo.trim()||!S.dAct)w.push('Проверьте участок ВОЛС, номер и дату акта')
@@ -1850,7 +2027,7 @@ function formFor(t,id){
  }
  if(isFault){$('#loc').textContent=ll(x)||'GPS будет запрошен при сохранении';$('#locate').onclick=()=>gpsFault(x,$('#loc'))}
 }
-async function gpsFault(x,node){const a=S;if(node)node.textContent='Поиск GPS…';let g=await gps(20000);if(a!==S)return;setFix(x,g);if(node)node.textContent=ll(x)||'Нет точного GPS';if(S.faults.includes(x)){sv();R()}}
+async function gpsFault(x,node){const a=S;if(node)node.textContent='Поиск GPS…';const {best}=await gps(20000);if(a!==S)return;setFix(x,best);if(node)node.textContent=ll(x)||'Нет точного GPS';if(S.faults.includes(x)){sv();R()}}
 function removeItem(t,id){
  const x=find(t,id)
  if(t==='kods'&&(S.segments.some(y=>[y.start,y.end].some(v=>v.split(':')[0]===id))||S.faults.some(y=>y.point===id))||t==='segments'&&S.runs.some(y=>y.segment===id)||t==='drums'&&S.segments.some(y=>y.drum===id))return msg('Запись используется. Сначала измените связанные записи.')
